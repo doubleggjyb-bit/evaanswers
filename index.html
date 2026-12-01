@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="EVA is an AI receptionist for local businesses. She answers calls and texts 24/7, quotes your price range and books the appointment on your calendar. Try her free for 7 days.">
+<link rel="canonical" href="https://evaanswers.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EVA, Every Voice Answered">
+<meta property="og:title" content="EVA, Every Voice Answered | AI receptionist for local businesses">
+<meta property="og:description" content="EVA is an AI receptionist for local businesses. She answers calls and texts 24/7, quotes your price range and books the appointment on your calendar. Try her free for 7 days.">
+<meta property="og:url" content="https://evaanswers.com/">
+<meta property="og:image" content="https://evaanswers.com/eva-icon.png">
+<meta property="og:image:alt" content="EVA logo">
+<meta name="twitter:card" content="summary">
+<meta name="google-site-verification" content="Sa0gonsb3e6yoCSJIryDfKUcn39RVC0809InzqpkI2g" />
+<title>EVA, Every Voice Answered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, local; talks to a busy owner who misses calls on the job.
+   IDEA: the owner's phone at the end of the day, already holding booked jobs.
+   PICTURE: two working chat demos, each beside the lead card the owner receives.
+   COLOUR and TYPE: deep green field, lime-white, coral for a new lead; Inter Tight + Inter.
+   LAYOUT: nav, short title, demos full width, what it does, how it works, pricing, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1412);--ink:light-dark(#0f1d1a,#e8f1ec);--mute:light-dark(#4d5f5a,#9db3ab);
+--green:#00463c;--green2:light-dark(#00594c,#0d5c50);--lime:#e6f5c8;--coral:#ff6f59;
+--card:light-dark(#ffffff,#132420);--line:light-dark(#dbe5e1,#24403a);--soft:light-dark(#f2f8f4,#0f1d1a);
+--bub:light-dark(#eef3f1,#1c302b);--me:#00463c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;line-height:1.2}
+p{margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--lime);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+.logo{font:700 18px "Inter Tight",sans-serif;margin-right:auto;display:flex;align-items:center;gap:9px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px #ff6f5933}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-size:15px;opacity:.9;padding:6px 0}
+nav .links a:hover{opacity:1;text-decoration:underline}
+/* hero */
+.hero{background:var(--green);color:var(--lime);padding-bottom:clamp(36px,5vw,72px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:28px}
+.hero p.lead{font-size:17px;max-width:60ch;color:#d4e8cf}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #e6f5c855;background:transparent;color:var(--lime);font-weight:600}
+.tab[aria-selected=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.sample{font-size:13px;color:#b9d6b4;margin-top:14px}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.demo[hidden]{display:none}
+.phone{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 18px 50px #00000040;display:flex;flex-direction:column;height:560px;overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font:700 15px "Inter Tight",sans-serif;flex:none}
+.ph-head b{display:block;font-size:15px}.ph-head small{color:var(--mute);font-size:13px}
+.ph-head .live{margin-left:auto;font-size:13px;color:#0a8a4a;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ph-head .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#16b364}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;animation:pop .25s ease-out}
+.msg.bot{background:var(--bub);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--me);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.typing{align-self:flex-start;background:var(--bub);border-radius:18px;padding:12px 16px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}@keyframes pop{from{transform:translateY(6px);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--green2);background:transparent;color:var(--ink);font-size:15px}
+.chip:hover{background:var(--soft)}
+.ph-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.ph-form input{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.ph-form button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--green);color:var(--lime);font-weight:600}
+.hintrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 16px 0;font-size:13px;color:var(--mute)}
+.hint{min-height:1.2em}
+.restart{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px;padding:8px 2px;white-space:nowrap}
+.restart:hover{color:var(--ink)}
+.tryit{margin-bottom:6px;font-size:clamp(26px,3.2vw,34px)}
+.tryit-sub{color:#d4e8cf;margin-bottom:18px;max-width:62ch}
+/* lead card */
+.lead-card{background:var(--lime);color:#0f2a22;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;height:max-content}
+.lc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.lc-head h3{font-size:18px}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#00463c1a;white-space:nowrap}
+.badge.new{background:var(--coral);color:#fff}
+.lc-row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #00463c22;font-size:15px}
+.lc-row[hidden]{display:none}
+.lc-row span{color:#3c5a50}
+.lc-row b{font-weight:600;overflow-wrap:anywhere}
+.lc-row b.empty{font-weight:400;color:#7d958c}
+.lc-row.flash b{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:#ff6f5955}}
+.lc-row.urgent b{color:#c2321c}
+.lc-foot{font-size:13px;color:#3c5a50;margin-top:6px}
+/* sections */
+.tagline{font-size:15px;letter-spacing:.04em;color:#d4e8cf;margin-bottom:10px}.tagline b{color:var(--lime);font-weight:700}
+.about p{font-size:17px;max-width:62ch;margin-top:14px;color:var(--mute)}
+.kicker{color:var(--mute);font-size:17px;max-width:62ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
+.feat{background:var(--soft);border-radius:18px;padding:22px}
+.feat svg{width:34px;height:34px;margin-bottom:12px;color:var(--green2)}
+:root[data-theme=dark] .feat svg{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{color:var(--lime)}}
+.feat p{color:var(--mute);margin-top:6px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:32px;counter-reset:s}
+.step{border-top:3px solid var(--green2);padding-top:16px}
+.step .n{font:700 40px/1 "Inter Tight",sans-serif;color:var(--coral)}
+.step h3{margin:10px 0 6px}.step p{color:var(--mute);font-size:15px}
+.pitch{background:var(--green);color:var(--lime)}
+.pitch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.pitch p{color:#d4e8cf;font-size:17px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:32px}
+.price{border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.price.hot{border:2px solid var(--coral)}
+.price .tag{font-size:13px;font-weight:600;color:var(--coral)}
+.amt{font:700 clamp(32px,4vw,44px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.amt small{font:500 16px Inter,sans-serif;color:var(--mute)}
+.price ul{margin:4px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+.close-line{margin-top:26px;font:600 clamp(19px,2.2vw,24px)/1.3 "Inter Tight",sans-serif;max-width:40ch}
+.contact .box{margin-top:26px;border-radius:22px;background:var(--soft);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.ph-slot{display:inline-block;margin-top:12px;font:700 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;color:var(--coral);text-decoration:none;white-space:nowrap}
+.pilot-cta{margin-top:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;align-items:center}
+.btn-main{min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:#1b0c08;display:inline-grid;place-items:center;text-decoration:none;font-weight:700}
+.btn-ghost{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #e6f5c880;color:var(--lime);display:inline-grid;place-items:center;text-decoration:none;font-weight:600}
+.stump{background:var(--soft)}
+.stump .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.stump p{color:var(--mute);font-size:17px;margin-top:12px;max-width:56ch}
+.stump-box{border:2px dashed var(--coral);border-radius:22px;padding:24px;text-align:center}
+.stump-num{display:inline-block;font:700 clamp(28px,3.4vw,38px)/1.1 "Inter Tight",sans-serif;color:var(--coral);text-decoration:none;white-space:nowrap}
+.stump-box .stump-soon{font:700 20px/1.2 "Inter Tight",sans-serif;color:var(--ink);margin:0}
+.stump-box .stump-note{font-size:15px;margin:8px auto 0}
+.calc{background:var(--soft)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:30px;align-items:stretch}
+.calc-in{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:22px}
+.sl{display:grid;gap:10px}
+.sl-top{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+.sl-top b{font:700 22px/1 "Inter Tight",sans-serif;color:var(--coral);white-space:nowrap}
+.sl input{width:100%;accent-color:var(--coral);min-height:28px;cursor:pointer}
+.calc-out{background:var(--green);color:var(--lime);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:4px}
+.calc-lbl{color:#d4e8cf;font-size:14px;margin:0}
+.calc-big{font:700 clamp(40px,5vw,56px)/1.05 "Inter Tight",sans-serif;color:#fff;margin:0 0 10px}
+.calc-yr{font:700 clamp(26px,3vw,32px)/1.1 "Inter Tight",sans-serif;color:#fff;margin:0}
+.calc-pay{color:#d4e8cf;margin:14px 0 18px;font-size:16px}
+.calc-out .btn-main{align-self:flex-start}
+.calc-how{color:var(--mute);font-size:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
+.stat{border-top:3px solid var(--coral);padding-top:12px}
+.stat b{display:block;font:700 clamp(28px,3.2vw,36px)/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+.stat span{color:var(--mute);font-size:15px}
+.src{color:var(--mute);font-size:12px;margin-top:14px}
+.cmp-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:22px;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp thead th{font:700 15px/1.2 "Inter Tight",sans-serif;color:var(--ink);background:var(--soft)}
+.cmp tbody th{font-weight:600;color:var(--ink);position:sticky;left:0;background:var(--bg);min-width:150px}
+.cmp td{color:var(--mute)}
+.cmp .eva{background:color-mix(in srgb,var(--coral) 10%,transparent);color:var(--ink);font-weight:600}
+.cmp thead th.eva{color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,var(--soft))}
+.cmp i{font-style:normal}.cmp i.y::before{content:"✓ ";color:var(--green2);font-weight:700}
+:root[data-theme=dark] .cmp i.y::before{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cmp i.y::before{color:var(--lime)}}
+.cmp i.n::before{content:"✕ ";color:var(--coral)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stump-box .btn-main{margin-bottom:6px}
+.stump-num{margin-top:12px}
+.faq details{border-top:1px solid var(--line);padding:14px 0;max-width:760px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq details p{color:var(--mute);margin-top:8px;max-width:64ch}
+.contact .btn,.book-sm{min-height:48px;padding:0 22px;border-radius:999px;background:var(--green);color:var(--lime);display:inline-grid;place-items:center;text-decoration:none;font-weight:600}
+footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .legal{margin-left:12px}
+@media(max-width:900px){.demo,.pitch .wrap,.stump .wrap,.hero .top,.calc-grid{grid-template-columns:minmax(0,1fr)}.phone{height:520px}}
+@media(max-width:600px){nav .links{width:100%;overflow-x:auto;flex-wrap:nowrap}nav .links a{flex:none}.contact .box{grid-template-columns:minmax(0,1fr)}.lc-row{grid-template-columns:7em minmax(0,1fr)}.msg{max-width:90%}}
+/* EVA NEVER GUESSES */
+.never{background:var(--lime);color:#00463c}
+.never .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:center}
+.never h2{font-size:clamp(40px,7vw,84px);letter-spacing:-.02em}
+.never .ever{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(22px,3vw,32px);color:#b8442f;margin:10px 0 0}
+.never p.why{font-size:18px;margin:0;color:#0f2a25}
+/* SITE CHAT */
+.ec-bubble{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:2px solid var(--coral);background:#00463c;color:#fff8ec;font:600 16px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 24px #0004;cursor:pointer}
+.ec-bubble img,.ec-bubble svg{width:42px;height:42px;border-radius:50%;background:#fff8ec;display:block}
+.ec-bubble[aria-expanded=true]{display:none}
+.ec-panel{position:fixed;right:20px;bottom:20px;z-index:41;width:min(380px,calc(100vw - 40px));height:min(580px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#fff8ec;color:#0f1d1a;border-radius:20px;box-shadow:0 18px 50px #0006;overflow:hidden;border:1px solid #00463c33}
+.ec-panel[hidden]{display:none}
+.ec-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#00463c;color:#fff8ec}
+.ec-head img,.ec-head svg{width:36px;height:36px;border-radius:50%;background:#fff8ec}
+.ec-head b{display:block;font-size:16px}.ec-head small{color:#e6f5c8;font-size:13px}
+.ec-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#fff8ec;font-size:22px;line-height:1;cursor:pointer}
+.ec-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.ec-m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.ec-m.eva{background:#ffffff;border:1px solid #00463c22;border-bottom-left-radius:5px;align-self:flex-start}
+.ec-m.you{background:#00463c;color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.ec-m a{color:#b8442f;font-weight:600}
+.ec-dots{display:inline-flex;gap:4px}.ec-dots i{width:7px;height:7px;border-radius:50%;background:#00463c88;animation:ecb 1s infinite}.ec-dots i:nth-child(2){animation-delay:.15s}.ec-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ecb{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.ec-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.ec-chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #00463c;background:transparent;color:#00463c;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.ec-chips button:hover{background:#e6f5c8}
+.ec-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #00463c22;background:#fff}
+.ec-form input{flex:1;min-height:44px;border:1.5px solid #00463c55;border-radius:999px;padding:0 14px;font:16px Inter,system-ui,sans-serif;color:#0f1d1a;background:#fff}
+.ec-form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--coral);color:#1b0c08;font-size:18px;cursor:pointer}
+.ec-form button:disabled,.ec-form input:disabled{opacity:.5;cursor:default}
+.ec-fine{margin:0;padding:0 14px 10px;background:#fff;color:#4d5f5a;font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){
+.ec-bubble{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+.ec-panel{right:8px;left:8px;width:auto;top:8px;bottom:8px;height:auto}
+.never .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="eva-logo.png" alt="EVA" width="98" height="36" style="height:36px;width:auto;display:block"></a>
+  <div class="links"><a href="#demos">Demos</a><a href="#what">What it does</a><a href="#how">How it works</a><a href="#pricing">Free pilot</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="tagline"><b>EVA</b> · Every Voice Answered</p>
+      <h1>Stop missing customers.</h1>
+    </div>
+    <div>
+    <p class="lead">Calls and texts come in while you're on a job and after hours. EVA answers every one instantly, 24/7, quotes a price range, and books the appointment on your calendar. You get the lead, ready to go. No phone tag.</p>
+    <div class="pilot-cta">
+      <div class="cta-row"><a class="btn-main" href="https://calendar.app.google/2x9gBtT7jL5hNLJM6" target="_blank" rel="noopener">Start your free pilot</a><a class="btn-ghost" href="#stump">Try to stump EVA</a></div>
+    </div>
+    </div>
+  </div>
+  <div id="demos">
+    <h2 class="tryit">Try it out</h2>
+    <p class="tryit-sub">Text EVA like you're a customer. Ask a question, provide a description, and watch the lead card load.</p>
+    <div class="tabs" role="tablist" aria-label="Pick a demo">
+      <button class="tab" role="tab" id="t-home" aria-selected="true" aria-controls="d-home">EVA for home services</button>
+      <button class="tab" role="tab" id="t-dent" aria-selected="false" aria-controls="d-dent">EVA for dentists</button>
+    </div>
+    <div class="demo" id="d-home" role="tabpanel" aria-labelledby="t-home"></div>
+    <div class="demo" id="d-dent" role="tabpanel" aria-labelledby="t-dent" hidden></div>
+    <p class="sample">These are sample demos with made-up businesses, prices and times. Type "start over" anytime to run it again.</p>
+  </div>
+</div></header>
+
+<!-- STUMP-HER: once EVA's own texting number is bought, put it in EVA_NUMBER at the bottom of this file, e.g. '+15125550123'. Leave it empty until then. -->
+<section class="band stump" id="stump"><div class="wrap">
+  <div>
+    <h2>Don't take our word for it. Text EVA right now and try to stump her.</h2>
+    <p>Text her about prices, hours, a job she's never heard of, or switch to Spanish halfway through. She'll answer like your front desk would, and she won't make anything up.</p>
+  </div>
+  <div class="stump-box">
+    <a class="btn-main" href="#demos">Stump her live in the demos</a>
+    <p class="stump-note">The demos above are EVA herself, running right now — text her there and try to catch her out.</p>
+    <a class="stump-num" id="eva-num" hidden></a>
+    <p class="stump-note" id="eva-soon">Her own texting number is still being set up; until it's live, you can also call or text Jagger at <a href="tel:+15126469579">(512) 646-9579</a>.</p>
+  </div>
+</div></section>
+
+<section class="band" id="what"><div class="wrap">
+  <h2>What EVA does for you</h2>
+  <p class="kicker">It works the front desk while you work the job, and it never guesses.</p>
+  <div class="grid">
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Answers instantly, 24/7</h3><p>Every message gets a reply in seconds, including at 11 PM and on Sundays.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg><h3>Handles side questions</h3><p>Customers can ask about your process before they book, and EVA answers from what you set up.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H7"/></svg><h3>Quotes a price range</h3><p>It gives your range when the size is known. If not, it asks for a zip, a photo or details, or books a free on-site quote.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Books open slots</h3><p>It offers times checked against your calendar, so there's no back and forth.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Sends you the lead</h3><p>Name, phone, service, details, quote and booked time, all in a single place.</p></div>
+  </div>
+</div></section>
+
+<section class="band never" id="never-guesses"><div class="wrap">
+  <div>
+    <h2>EVA never guesses.</h2>
+    <p class="ever">never guessed. ever.</p>
+  </div>
+  <p class="why">If she doesn't know a price or a detail, she doesn't make one up. She asks for what she needs, like a zip, a photo or a few details, or she books a free on-site quote.</p>
+</div></section>
+
+<section class="band pitch"><div class="wrap">
+  <h2>You're not buying a bot. You're buying the jobs you've been missing.</h2>
+  <p>Every unanswered call is a customer who texts the next business on the list. EVA catches them while you're asleep, driving or up a ladder, and hands you a booked job instead of a voicemail.</p>
+</div></section>
+
+<section class="band calc" id="cost"><div class="wrap">
+  <h2>What are missed texts costing you?</h2>
+  <p class="kicker">Slide in your own numbers. This is the money that goes to the next business on the list when nobody answers.</p>
+  <div class="calc-grid">
+    <div class="calc-in">
+      <label class="sl"><span class="sl-top"><span>Missed texts and calls a week</span><b id="o-miss">5</b></span><input type="range" id="c-miss" min="1" max="40" step="1" value="5" aria-label="Missed texts and calls a week"></label>
+      <label class="sl"><span class="sl-top"><span>Your average job</span><b id="o-job">$500</b></span><input type="range" id="c-job" min="100" max="5000" step="50" value="500" aria-label="Your average job in dollars"></label>
+      <label class="sl"><span class="sl-top"><span>Customers you'd book if you answered</span><b id="o-rate">40%</b></span><input type="range" id="c-rate" min="5" max="100" step="5" value="40" aria-label="Percent of customers you'd book if you answered"></label>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <p class="calc-lbl">Left on the table each month</p>
+      <p class="calc-big" id="r-mo">$4,333</p>
+      <p class="calc-lbl">Each year</p>
+      <p class="calc-yr" id="r-yr">$52,000</p>
+      <p class="calc-pay" id="r-pay">EVA is $149 a month. She pays for herself by saving a single missed job a month.</p>
+      <a class="btn-main" href="https://calendar.app.google/2x9gBtT7jL5hNLJM6" target="_blank" rel="noopener">Start your free pilot</a>
+    </div>
+  </div>
+  <p class="calc-how">Missed each week × average job × booking rate, over 52 weeks a year. It's an estimate, not a promise.</p>
+  <div class="stats">
+    <div class="stat"><b>27%</b><span>of calls to home service businesses go unanswered.</span></div>
+    <div class="stat"><b>Under 3%</b><span>of callers sent to voicemail actually leave a message.</span></div>
+    <div class="stat"><b>82%</b><span>of people say they'll call a competitor if you don't answer.</span></div>
+  </div>
+  <p class="src">Sources: Invoca, 2024 (unanswered calls and voicemail); CallRail survey of 1,000 U.S. consumers, 2025 (calling a competitor).</p>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+  <h2>EVA vs the alternatives</h2>
+  <p class="kicker">Here's how she stacks up against the usual ways businesses handle the phone.</p>
+  <div class="cmp-wrap">
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col" class="eva">EVA</th><th scope="col">Voicemail</th><th scope="col">Human answering service</th><th scope="col">Full-time hire</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Monthly cost</th><td class="eva">$149</td><td>Free</td><td>$100–$1,700</td><td>$3,000+</td></tr>
+      <tr><th scope="row">Answers 24/7</th><td class="eva"><i class="y">Yes</i></td><td><i class="n">Records only</i></td><td>Depends on the plan</td><td><i class="n">Work hours</i></td></tr>
+      <tr><th scope="row">Answers instantly</th><td class="eva"><i class="y">Yes, in seconds</i></td><td><i class="n">No, you call back later</i></td><td>Usually, with possible hold times</td><td>When they're free</td></tr>
+      <tr><th scope="row">Texts with customers on your own number</th><td class="eva"><i class="y">Yes</i></td><td><i class="n">No</i></td><td>Usually phone only</td><td>During work hours</td></tr>
+      <tr><th scope="row">Books appointments</th><td class="eva"><i class="y">Yes, on your calendar</i></td><td><i class="n">No</i></td><td>Often, sometimes for extra</td><td><i class="y">Yes</i></td></tr>
+      <tr><th scope="row">Knows your services</th><td class="eva"><i class="y">Yes, from your setup call</i></td><td><i class="n">No</i></td><td>Works from a script</td><td>Yes, once trained</td></tr>
+      <tr><th scope="row">Setup time</th><td class="eva">A quick info grab for the pilot, then a 15-minute setup call</td><td>Minutes</td><td>Varies by provider</td><td>Weeks to hire and train</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">Answering service and hiring costs are typical ranges and vary by provider and area.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Quick info grab</h3><p>Tell us your services, rough prices and hours. That's all it takes to start. No payment and no setup call yet.</p></div>
+    <div class="step"><div class="n">2</div><h3>7-day free pilot</h3><p>EVA answers your calls free for 7 days, up to 25 calls. Texting is her main job, but it needs your business registered first, so the pilot sticks to calls and there's nothing to pay.</p></div>
+    <div class="step"><div class="n">3</div><h3>Trained by talking to you</h3><p>Keep EVA after the pilot and you pay the $88 setup fee. On the 15-minute EVA Setup Call, she learns your services, prices and hours just by talking with you, and we register your business for texting.</p></div>
+    <div class="step"><div class="n">4</div><h3>Texting goes live</h3><p>EVA starts texting your customers from your own existing number, and $149 a month starts when she goes live.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing" style="background:var(--soft)"><div class="wrap">
+  <h2>Try EVA free for 7 days</h2>
+  <p class="kicker">One simple plan, and you only pay if you keep her.</p>
+  <div class="prices">
+    <div class="price hot"><div class="tag">Start here</div><div class="amt">Free <small>for 7 days</small></div><ul><li>EVA answers up to 25 calls, so you hear her work</li><li>Starts with a quick info grab, not the full setup call</li><li>No payment, no texting registration, nothing to file</li></ul></div>
+    <div class="price"><div class="tag">If you keep EVA</div><div class="amt">$88 <small>setup</small></div><div class="amt">$149 <small>per month</small></div><ul><li>Full 15-minute EVA Setup Call</li><li>Your business registered so EVA can text your customers from your own existing number</li><li>Your services, prices and calendar</li><li>Lead card for every booking</li><li>$149 a month starts when EVA goes live</li></ul></div>
+  </div>
+  <p class="close-line">If it books just one extra customer a month, it pays for itself.</p>
+  <p style="margin-top:18px"><a class="btn-main" href="https://calendar.app.google/2x9gBtT7jL5hNLJM6" target="_blank" rel="noopener">Start your free pilot</a></p>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do I have to pay to try EVA?</summary><p>No. The 7-day pilot is free. You only pay the $88 setup fee if you decide to keep EVA after the pilot.</p></details>
+  <details><summary>What's included in the free pilot?</summary><p>EVA answers your calls for 7 days, up to 25 calls. Texting is her main job, but carriers need your business registered first, so it turns on once you keep her.</p></details>
+  <details><summary>How do I start?</summary><p>Book a time and we'll grab a few quick details about your services, prices and hours. The full 15-minute EVA Setup Call only happens if you keep EVA.</p></details>
+  <details><summary>What happens if I keep EVA?</summary><p>You pay the $88 setup fee, we do the full 15-minute EVA Setup Call, and we register your business for texting. Texting goes live on your own existing number, and $149 a month starts when EVA goes live.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes, you can cancel anytime.</p></details>
+  <details><summary>Can I cancel EVA from a dashboard?</summary><p>No. There's no dashboard to cancel from.</p></details>
+  <details><summary>How much does it cost?</summary><p>$88 setup + $149/month. Setup is due before the build; $149/month starts at go-live.</p></details>
+  <details><summary>Does EVA make phone calls or just text?</summary><p>Texting-first. Live EVA hosts texting on the client's existing number; the pilot covers calls, but the client's voice stays with their carrier.</p></details>
+  <details><summary>How does the number work?</summary><p>EVA runs on the client's existing number. Texting is hosted via Twilio under the client's brand, campaign, and EIN; voice stays with their carrier. Cell numbers can't be hosted — they need to port (1–2 weeks) or get a new number.</p></details>
+  <details><summary>Does EVA carry insurance?</summary><p>No. EVA carries no insurance. When a customer asks about insurance, EVA never guesses — she asks for the details or books a quote.</p></details>
+  <details><summary>Is there a live human I can hand off to?</summary><p>No. There's no live human handoff.</p></details>
+  <details><summary>How do I reach you?</summary><p>Public contact is <a href="mailto:evaresponds@gmail.com">evaresponds@gmail.com</a> and <a href="https://evaanswers.com/">evaanswers.com</a>.</p></details>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2>About</h2>
+  <p>I'm Jagger, a student entrepreneur in Austin. I've been running a power washing business for two years, and I noticed how many customers we were losing without even knowing it. While we were out on a job or after hours, calls and texts went unanswered, and those customers moved on to someone else. That's when I created my agent, EVA. It answers every call and text instantly, 24/7, handles customers' questions, gives a fair price range, and schedules the appointment on your calendar based on your availability. It's helped me so much, I haven't missed a job since. Now I want to help other local businesses stop losing customers too.</p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Want one for your business?</h2>
+  <div class="box">
+    <div><h3>Call or text Jagger</h3><p style="color:var(--mute);margin-top:6px">Based in Austin, TX. Start with a free 7-day pilot.</p><a class="ph-slot" href="tel:+15126469579">(512) 646-9579</a><p style="margin-top:8px"><a href="mailto:evaresponds@gmail.com" style="color:inherit;font-weight:600">evaresponds@gmail.com</a></p></div>
+    <a class="btn" href="https://calendar.app.google/2x9gBtT7jL5hNLJM6" target="_blank" rel="noopener">Start your free pilot</a>
+  </div>
+</div></section>
+
+<footer>EVA, Every Voice Answered · Austin, TX<a class="legal" href="mailto:evaresponds@gmail.com">evaresponds@gmail.com</a><a class="legal" href="privacy.html">Privacy Policy</a><a class="legal" href="terms.html">Terms</a></footer>
+
+<button class="ec-bubble" id="ec-open" type="button" aria-expanded="false" aria-controls="ec-panel"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#fff8ec"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#a8bfb2" stroke-width="2"/><rect x="12" y="19" width="3.6" height="10" rx="1.8" fill="#00463c"/><rect x="18" y="14" width="3.6" height="20" rx="1.8" fill="#00463c"/><rect x="24" y="10" width="3.6" height="28" rx="1.8" fill="#00463c"/><rect x="30" y="16" width="3.6" height="16" rx="1.8" fill="#00463c"/><circle cx="38.5" cy="11.5" r="3" fill="#ff6f59"/></svg><span>Ask EVA</span></button>
+<div class="ec-panel" id="ec-panel" role="dialog" aria-label="Chat with EVA" hidden>
+  <div class="ec-head"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#fff8ec"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#a8bfb2" stroke-width="2"/><rect x="12" y="19" width="3.6" height="10" rx="1.8" fill="#00463c"/><rect x="18" y="14" width="3.6" height="20" rx="1.8" fill="#00463c"/><rect x="24" y="10" width="3.6" height="28" rx="1.8" fill="#00463c"/><rect x="30" y="16" width="3.6" height="16" rx="1.8" fill="#00463c"/><circle cx="38.5" cy="11.5" r="3" fill="#ff6f59"/></svg><div><b>EVA</b><small>AI receptionist</small></div><button class="ec-x" id="ec-close" type="button" aria-label="Close chat">&times;</button></div>
+  <div class="ec-log" id="ec-log" aria-live="polite"></div>
+  <div class="ec-chips" id="ec-chips"><button type="button">How much is it?</button><button type="button">How does the free pilot work?</button><button type="button">Does it work with my number?</button></div>
+  <form class="ec-form" id="ec-form"><label class="sr-only" for="ec-in">Message EVA</label><input id="ec-in" autocomplete="off" maxlength="800" placeholder="Ask EVA anything"><button type="submit" aria-label="Send">&#10148;</button></form>
+  <p class="ec-fine">This chat is EVA, an AI. Please don't share private info here.</p>
+</div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=(s,en,es)=>s.es?es:en;
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const ES=/[¿¡ñ]|\b(hola|buenas|cu[aá]nto|cuesta|precio|lavar|lavado|casa|quiero|necesito|limpiar|limpieza|diente|dientes|muela|duele|dolor|cita|por favor|gracias|entrada|cochera|banqueta|seguro|nuev[oa]|paciente|tengo|hij[oa]|no s[eé]|pies|cuadrados|techos?|canaletas?|ventanas?|limpian?|limpias|hacen|ayuda|puedo|quisiera|aceptan|reciben|miedo|nervios[oa]?|dentista|cambiar|mover|lunes|martes|jueves|viernes|domingo)\b/;
+const IDK=/\b(idk|not sure|no idea|dunno|unsure|no clue|ni idea|no estoy segur[oa]|qui[eé]n sabe)\b|don'?t know|do not know|\bno s[eé](?![a-zà-ÿ])/;
+const GREET=/^(hi|hey|hello|hola|buenas|buenos d[ií]as|buenas tardes|good (morning|afternoon|evening))[!.,\s]*$/;
+const KW=['house','driveway','concrete','sidewalk','cleaning','checkup','gutter','gutters','window','windows','insurance','cancel','existing','toothache','bleeding','swollen','broken'];
+const SAFE=new Set(['cancer','hose','horse','mouse','learning','checkout','token']);
+const osa=(a,b)=>{const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]};
+const fixTypos=lc=>lc.replace(/[a-z]{4,}/g,w=>{if(SAFE.has(w)||KW.includes(w))return w;let best=null,bd=9;
+  for(const k of KW){if(Math.abs(k.length-w.length)>2)continue;const dd=osa(w,k),lim=k.length>=7?2:1;if(dd<=lim&&dd<bd){best=k;bd=dd}}return best||w});
+const CANCEL=/\bcancel|\b(never ?mind|nevermind|nvm|forget it|no thanks|not interested|don'?t want it anymore|olv[ií]dalo|ya no quiero)\b|^stop[.!]*$/;
+const HOURS=/\b(hours|what time do you|when do you (open|close)|are you open|open on|open (today|tomorrow|sunday|saturday|weekends?)|horario|a qu[eé] hora|abren|cierran)\b/;
+const AREA=/\b(where are you|where('?s| is) (your|the) (office|shop)|located|serve|service (my|the|your) area|come to|d[oó]nde (est[aá]n|quedan))\b/;
+const digits=v=>v.replace(/\D/g,'');
+const isPhone=v=>{const n=digits(v).length;return n>=7&&n<=11};
+const fmtPhone=v=>{let d=digits(v);if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d};
+const getName=v=>{let s=v.trim().replace(/^(hi|hey|hello|hola)[,!.\s]+/i,'').replace(/^(my name is|my name's|name is|name's|his name is|her name is|their name is|it's|its|it is|i'm|im|i am|this is|call me|put it under|under|me llamo|mi nombre es|su nombre es|se llama|soy|a nombre de)\s+/i,'').replace(/[.!,]+$/,'').trim();
+  if(!s||/\d/.test(s)||s.split(/\s+/).length>4||s.length>40||IDK.test(s.toLowerCase()))return null;
+  return s.split(/\s+/).map(cap).join(' ')};
+const first=n=>n.split(' ')[0];
+const getLoc=v=>{const z=v.match(/\b\d{5}\b/);if(z)return z[0];const a=v.trim();
+  if(/\d+\s+[a-zñ]/i.test(a)&&a.length<=70)return a.replace(/^(it's|its|it is|the address is|address is|i'm at|im at|es|la direcci[oó]n es)\s+/i,'');return null};
+const NUM={one:1,two:2,three:3,four:4,five:5,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5};
+const getSize=v=>{const t=v.toLowerCase().replace(/,/g,'');
+  const st=t.match(/(\d|one|two|three|uno|una|dos|tres)[\s-]*(stor(?:y|ies)|floors?|levels?|pisos?|plantas?|niveles?)/),
+        bd=t.match(/(\d|two|three|four|five|uno|dos|tres|cuatro|cinco)[\s-]*(bed|br\b|rec[aá]maras?|cuartos?|habitaciones?|dormitorios?)/);
+  if(st||bd){const p=[];if(st){const n=NUM[st[1]]||st[1];p.push(`${n} ${n==1?'story':'stories'}`)}if(bd)p.push(`${NUM[bd[1]]||bd[1]} bedrooms`);return p.join(', ')}
+  const m=t.match(/(\d+(?:\.\d+)?)\s*(k\b)?/);if(!m)return null;let n=parseFloat(m[1])*(m[2]?1000:1);
+  if(n<100||n>20000||/^\s*\d{5}\s*$/.test(t))return null;return `About ${Math.round(n).toLocaleString('en-US')} sq ft`};
+/* time slots: stored in English for the owner, shown in the customer's language */
+const DAYS={Mon:'lunes',Tue:'martes',Wed:'miércoles',Thu:'jueves'};
+const slotEs=o=>{const [d,...r]=o.split(' ');const t=r.join(' ');return d==='Today'?`hoy a las ${t}`:`el ${DAYS[d]} a las ${t}`};
+const showSlot=(s,o)=>s.es?slotEs(o):o;
+const list=(s,a)=>{const j=L(s,' or ',' o ');return a.length<3?a.join(j):a.slice(0,-1).join(', ')+j+a[a.length-1]};
+function pickTime(v,opts){const lc=v.toLowerCase().trim();
+  const tm=lc.match(/(\d{1,2})(?::(\d{2}))?(?!\d|st|nd|rd|th)\s*(am|pm|a\.m|p\.m)?/);
+  const dm=(lc.match(/\b(mon|tue|wed|thu|fri|today|lun|mar|mi[eé]|jue|vie|hoy)/)||[])[1];
+  const day={lun:'mon',mar:'tue','mie':'wed','mié':'wed',jue:'thu',vie:'fri',hoy:'today'}[dm]||dm;
+  const sc=opts.map(o=>{const ol=o.toLowerCase(),om=ol.match(/(\d{1,2}):(\d{2}) (am|pm)/);let s=0;
+    if(day&&ol.startsWith(day))s+=2;
+    if(tm&&om[1]===String(+tm[1])&&(!tm[2]||tm[2]===om[2])&&(!tm[3]||tm[3][0]===om[3][0]))s+=3;
+    if(/(morning|ma[ñn]ana)/.test(lc)&&om[3]==='am')s+=1;if(/(afternoon|evening|tarde|noche)/.test(lc)&&om[3]==='pm')s+=1;return s});
+  const max=Math.max(...sc);if(max>0)return opts.filter((o,i)=>sc[i]===max);
+  if(/\b(last|later|latest)\b|[uú]ltim[oa]|m[aá]s tarde/.test(lc))return[opts[opts.length-1]];
+  const ords=[/\b(first|1st|earliest|earlier|soonest|sooner|primer[oa]?)\b|m[aá]s temprano|^(1|one|uno)$/,/\b(second|2nd|middle|segund[oa])\b|^(2|two|dos)$/,/\b(third|3rd|tercer[oa]?)\b|^(3|three|tres)$/];
+  for(let i=0;i<opts.length;i++)if(ords[i]&&ords[i].test(lc))return[opts[i]];
+  if(/\b(any|whatever|either|cualquier[ao]?|la que sea|me da igual)\b|doesn'?t matter/.test(lc))return[opts[0]];
+  return[]}
+const slotMin=o=>{const m=o.match(/(\d{1,2}):(\d{2}) (AM|PM)/);return(+m[1]%12+(m[3]==='PM'?12:0))*60+ +m[2]};
+const slotsFor=(s,opts)=>{let m=opts;if(s.prefDay)m=m.filter(o=>o.toLowerCase().startsWith(s.prefDay));if(s.prefAp)m=m.filter(o=>o.toLowerCase().endsWith(s.prefAp));
+  if(s.prefCmp){const [c,t]=s.prefCmp;m=m.filter(o=>c==='>='?slotMin(o)>=t:c==='<'?slotMin(o)<t:Math.abs(slotMin(o)-t)<=60)}return m};
+const WAITME=/\b(text me|have (them|the owner|someone|the front desk) (text|call)|(owner|front desk|someone) (can |could )?(text|call) me|none of (those|them|these)|neither|can'?t (do|make) (those|any|that)|ninguno|ninguna|que me escriban)\b/;
+const slotNode=(opts,say,hint,go)=>({opts,hint,
+  say:s=>{if(!s.pref)return say(s);const m=slotsFor(s,opts);
+    s.offered=m;if(m.length)return[L(s,`For ${prefShow(s)}, I have ${list(s,m)} open on our calendar. Which works for you?`,`Para ${prefShow(s)}, tengo ${list(s,m.map(slotEs))} libres en el calendario. ¿Cuál te queda?`)];
+    return[L(s,`I've noted ${prefShow(s)} for the ${s.staff}. The open times on our calendar are ${list(s,opts)}.`,`Anoté ${prefShow(s)} para ${s.staffEs}. Los horarios libres en el calendario son ${list(s,opts.map(slotEs))}.`),
+      s.phone?L(s,`Do any of those work, or should the ${s.staff} text you about ${prefShow(s)}?`,`¿Te sirve alguno, o prefieres que ${s.staffEs} te escriba sobre ${prefShow(s)}?`):L(s,"Do any of those work?","¿Te sirve alguno?")]},
+  re:s=>L(s,`I have ${list(s,opts)} open. Which works for you?`,`Tengo ${list(s,opts.map(slotEs))} libres. ¿Cuál te queda?`),
+  parse:(v,s,lc)=>{const p=prefOf(lc),dayMiss=p&&p.prefDay&&!opts.some(o=>o.toLowerCase().startsWith(p.prefDay));
+    if(s.phone&&(dayMiss||(WAITME.test(lc)&&s.pref))){const o=dayMiss?{pref:p.pref,prefEs:p.prefEs,prefDay:p.prefDay,prefAp:p.prefAp,prefCmp:p.prefCmp}:{};return{set:o,go:'prefWait'}}
+    if(dayMiss)return{set:{pref:p.pref,prefEs:p.prefEs,prefDay:p.prefDay},say:[L(s,`I don't have an opening ${p.pref.toLowerCase().startsWith('to')?p.pref.toLowerCase():'on '+p.pref}, but I've noted it.`,`No tengo espacio ${p.prefEs}, pero ya lo anoté.`)]};
+    if(s.offered&&s.offered.length===1&&/^(yes|yeah|yep|yup|sure|ok|okay|perfect|great|sounds good|that works|that one|works|book it|s[ií]|esa|ese|perfecto|va)\b/.test(lc.replace(/^(ok|okay|yes|yeah),?\s+/,m=>m)))return{set:{booked:s.offered[0]},go};
+    if(s.offered&&s.offered.length>1&&/^(yes|yeah|yep|yup|sure|ok|okay|s[ií]|va)\b/.test(lc))return{say:[L(s,`Great. Which one, ${list(s,s.offered)}?`,`Perfecto. ¿Cuál, ${list(s,s.offered.map(slotEs))}?`)]};
+    const t=pickTime(v,opts);if(t.length===1)return{set:{booked:t[0]},go};
+    if(t.length>1)return{say:[L(s,`I have ${list(s,t)}. Which one?`,`Tengo ${list(s,t.map(slotEs))}. ¿Cuál?`)]};return null}});
+const prefWait=brand=>({end:true,enter:s=>({handoff:true,booked:`Not booked, wants ${prefLow(s.pref)}, ${s.staff} to text back`}),
+  say:s=>[L(s,`Got it. I've sent your ${prefShow(s)} request to the ${s.staff}, and they'll text you at ${s.phone} to set it up.`,`Listo. Le pasé tu solicitud para ${prefShow(s)} ${aEs(s.staffEs)}, y te va a escribir al ${s.phone} para acordarlo.`),
+    L(s,`Your info stays with ${brand} and is never shared.`,`Tu información se queda con ${brand} y nunca se comparte.`)]});
+const phoneNode=go=>({say:s=>[s.rel?L(s,"Thanks! What's the best number to reach you for a text confirmation?","¡Gracias! ¿Cuál es el mejor número para mandarte la confirmación?")
+    :L(s,`Thanks, ${first(s.name)}. What's the best number for a text confirmation?`,`Gracias, ${first(s.name)}. ¿Cuál es el mejor número para mandarte la confirmación?`)],
+  re:s=>L(s,"What's the best phone number for your confirmation?","¿Cuál es tu mejor número para la confirmación?"),hint:s=>L(s,'Try "512 555 0142"','Prueba "512 555 0142"'),
+  miss:s=>[L(s,"Hmm, that doesn't look like a phone number. Can you send the 10 digits?","Mmm, eso no parece un número de teléfono. ¿Me mandas los 10 dígitos?")],
+  parse:v=>isPhone(v)?{set:{phone:fmtPhone(v)},go}:null});
+/* after two misses in a row: take a name and number for the owner to text back */
+const handoff={noHandoff:true,enter:()=>({handoff:true,booked:'Not booked, owner to text back'}),
+  say:s=>[L(s,"Sorry, I'm not getting this one, and I don't want to waste your time.","Perdón, no te estoy entendiendo bien y no quiero hacerte perder el tiempo."),
+    s.name?L(s,`What's the best number to reach you, ${first(s.name)}? The owner will text you back directly.`,`¿Cuál es tu mejor número, ${first(s.name)}? El dueño te escribe directamente.`)
+      :L(s,"Send me your name and best number, and the owner will text you back directly.","Mándame tu nombre y tu mejor número, y el dueño te escribe directamente.")],
+  re:s=>L(s,"What's your name and best number? The owner will text you back.","¿Cuál es tu nombre y tu mejor número? El dueño te escribe."),
+  hint:s=>L(s,'Try "Sam, 512 555 0142"','Prueba "Sam, 512 555 0142"'),
+  parse:(v,s)=>{const o={};if(isPhone(v))o.phone=fmtPhone(v);
+    const rest=v.replace(/[\d().+-]{2,}/g,' ').replace(/[,;]/g,' ').replace(/\b(and|my number is|number is|my cell is|y|mi n[uú]mero es|mi cel(ular)? es)\b/gi,' ').replace(/\s+/g,' ').trim();
+    const n=rest&&getName(rest);if(n&&!s.name)o.name=n;const has={...s,...o};
+    if(has.name&&has.phone)return{set:o,go:'handoffDone'};
+    if(o.name)return{set:o,say:[L(s,`Thanks, ${first(o.name)}. What's the best number to reach you?`,`Gracias, ${first(o.name)}. ¿Cuál es tu mejor número?`)]};
+    if(o.phone)return{set:o,say:[L(s,"Got it. And what's your name?","Listo. ¿Y cuál es tu nombre?")]};return null}};
+const handoffDone=brand=>({end:true,enter:()=>({handoff:true,booked:'Not booked, owner to text back'}),say:s=>[L(s,`Thanks, ${first(s.name)}. The owner will text you at ${s.phone} soon.`,`Gracias, ${first(s.name)}. El dueño te va a escribir al ${s.phone} pronto.`),
+  L(s,`Your info stays with ${brand} and is never shared.`,`Tu información se queda con ${brand} y nunca se comparte.`)]});
+const privacy=/(share|sell|give).*(info|number|data|details)|privacy|private|compart|privad/,
+  botq=/(are you|is this|r u|am i talking to|am i texting|am i chatting with) (a |an )?(bot|robot|ai|real|human|person|automated|machine)|(talking|texting|speaking|chatting) (to|with) (a |an )?(bot|robot|ai|real person|human|machine)|(eres|es) (un )?(bot|robot|persona|humano|real|autom[aá]tico)/;
+const botLine=(s,brand,staff)=>L(s,`I'm an automated assistant for ${brand}, not a person. I can ${staff==='owner'?'quote and book':'book you in'}, and the ${staff} gets everything I collect.`,
+  `Soy un asistente automático de ${brand}, no una persona. ${staff==='owner'?'Puedo cotizar y agendar, y el dueño':'Puedo agendarte, y la recepción'} recibe todo lo que junto.`);
+/* day and time preferences */
+const DAYW={monday:['mon','Monday','el lunes'],tuesday:['tue','Tuesday','el martes'],tues:['tue','Tuesday','el martes'],wednesday:['wed','Wednesday','el miércoles'],thursday:['thu','Thursday','el jueves'],thurs:['thu','Thursday','el jueves'],
+  friday:['fri','Friday','el viernes'],mon:['mon','Monday','el lunes'],tue:['tue','Tuesday','el martes'],wed:['wed','Wednesday','el miércoles'],thu:['thu','Thursday','el jueves'],fri:['fri','Friday','el viernes'],saturday:['sat','Saturday','el sábado'],sunday:['sun','Sunday','el domingo'],today:['today','Today','hoy'],tomorrow:['tmw','Tomorrow','mañana'],tmrw:['tmw','Tomorrow','mañana'],
+  'this weekend':['wkd','This weekend','este fin de semana'],weekend:['wkd','The weekend','el fin de semana'],'next week':['nwk','Next week','la próxima semana'],
+  lunes:['mon','Monday','el lunes'],martes:['tue','Tuesday','el martes'],miercoles:['wed','Wednesday','el miércoles'],'miércoles':['wed','Wednesday','el miércoles'],jueves:['thu','Thursday','el jueves'],
+  viernes:['fri','Friday','el viernes'],sabado:['sat','Saturday','el sábado'],'sábado':['sat','Saturday','el sábado'],domingo:['sun','Sunday','el domingo'],hoy:['today','Today','hoy'],'mañana':['tmw','Tomorrow','mañana'],
+  'fin de semana':['wkd','The weekend','el fin de semana'],'la proxima semana':['nwk','Next week','la próxima semana'],'la próxima semana':['nwk','Next week','la próxima semana']};
+const DAYRE=/\b(monday|tuesday|tues|wednesday|thursday|thurs|mon|tue|wed|thu|fri|friday|saturday|sunday|today|tomorrow|tmrw|this weekend|weekend|next week)s?\b|(?<![a-zà-ÿ])(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|hoy|ma[ñn]ana|fin de semana|la pr[oó]xima semana)(?![a-zà-ÿ])/g;
+const TODRE=/\b(morning|afternoon|evening|night)s?\b|(?:por|en|de) la (ma[ñn]ana|tarde|noche)|\b(after|before|around|despu[eé]s de las|antes de las) (\d{1,2})(?::(\d\d))?\s*(am|pm|a\.m\.?|p\.m\.?)?(?!\d)/;
+const TODES={morning:'en la mañana',afternoon:'en la tarde',evening:'en la noche',night:'en la noche'};
+const daysIn=lc=>{const out=[];for(const m of lc.matchAll(DAYRE)){const w=(m[1]||m[2]).normalize('NFC');
+  if(/^ma[ñn]ana$/.test(w)&&/(por|en|de) la ma[ñn]ana/.test(lc.slice(Math.max(0,m.index-7),m.index+6)))continue;
+  const k=w.replace(/^manana$/,'mañana');if(DAYW[k])out.push(DAYW[k])}return out};
+const todOf=lc=>{const m=lc.match(TODRE);if(!m)return null;
+  if(m[1]||m[2]){const w={mañana:'morning',manana:'morning',tarde:'afternoon',noche:'evening'}[m[2]]||m[1];return{en:w,es:TODES[w],ap:w==='morning'?'am':'pm'}}
+  const pre=/^despu/.test(m[3])?'after':/^antes/.test(m[3])?'before':m[3],h=+m[4];if(h<1||h>12)return null;const ap=m[6]?m[6][0]+'m':(h>=7&&h<=11?'am':'pm');
+  const t=`${h}${m[5]?':'+m[5]:''} ${ap.toUpperCase()}`,mins=(h%12+(ap==='pm'?12:0))*60+(+m[5]||0);
+  return{en:`${pre} ${t}`,es:`${{after:'después de las',before:'antes de las',around:'como a las'}[pre]} ${t}`,ap:null,cmp:pre==='after'?['>=',mins]:pre==='before'?['<',mins]:['~',mins]}};
+const prefOf=lc=>{const d=daysIn(lc),t=todOf(lc);if(!d.length&&!t)return null;const day=d[d.length-1];
+  const en=[day&&day[1],t&&(!day&&/^(morning|afternoon|evening|night)$/.test(t.en)?t.en+'s':t.en)].filter(Boolean).join(' '),es=[day&&day[2],t&&t.es].filter(Boolean).join(' ');
+  return{pref:cap(en),prefEs:es,prefDay:day?day[0]:null,prefAp:t?t.ap:null,prefCmp:t&&t.cmp?t.cmp:null}};
+const aEs=x=>('a '+x).replace(/^a el /,'al ');
+const prefLow=p=>p.replace(/^(Today|Tomorrow|The weekend|This weekend|Next week|After|Before|Around|Mornings|Afternoons|Evenings|Nights)/,m=>m.toLowerCase()),prefShow=s=>L(s,prefLow(s.pref),s.prefEs);
+const PH=/(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/;
+const NOTNAME=/^(looking|not|just|interested|new|existing|trying|wondering|terrified|scared|nervous|afraid|here|good|fine|so|very|in|at|from|calling|texting|a|an|the|on|out|back|available|free|home|ready|hoping|going|sorry|thinking|asking|needing|wanting|busy)$/i;
+const BADSEG=/\b(house|wash|driveway|concrete|sidewalk|patio|sq|ft|feet|story|stories|bed|bedroom|bedrooms|zip|austin|tx|texas|hi|hey|hello|thanks|thank|please|plz|need|cleaning|checkup|new|existing|patient|insurance|monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tomorrow|morning|afternoon|evening|yes|no|ok|okay|tooth|teeth|dental|appointment)\b/i;
+const nameIn=(v,multi)=>{let m=v.match(/(?:^|[\s,.!])(?:[Mm]y name is|[Mm]y name'?s|[Nn]ame is|[Nn]ame'?s|[Tt]his is|I'?m|[Ii]m|I am|[Cc]all me|[Mm]e llamo|[Ss]oy)\s+([A-ZÁÉÍÓÚÑ][a-zà-ÿ']+(?:\s+[A-ZÁÉÍÓÚÑ][a-zà-ÿ']+)?)/);
+  if(m&&!NOTNAME.test(m[1].split(' ')[0]))return m[1].split(' ').filter(w=>!NOTNAME.test(w)).join(' ');
+  if(!multi)return null;
+  for(const seg of v.replace(PH,' ').split(/[,;\n]|\s+-\s+|\band\b/)){const t=seg.trim().replace(/[.!]+$/,'');
+    if(/^[A-ZÁÉÍÓÚÑ][a-zà-ÿ']+(\s+[A-ZÁÉÍÓÚÑ][a-zà-ÿ']+){0,2}$/.test(t)&&!BADSEG.test(t)&&!NOTNAME.test(t))return t}
+  return null};
+const RESCHED=/\bre-?schedul|\breprogram|already (have|got) an? (appointment|appt|booking)|(move|change|push( back)?|switch|cambiar|mover)\s+(my |the |our |it |mi |la )?(appointment|appt|booking|cita)|(appointment|appt|booking|cita)\b.{0,40}\b(move|moved|change|push|switch|cambiar|mover)\b|ya tengo (una )?cita/;
+const reschedSet=(lc,extra)=>{const d=daysIn(lc);const o={resched:true,handoff:true,...extra};
+  if(d.length){o.curAppt=d[0];if(d.length>1&&d[d.length-1][0]!==d[0][0])Object.assign(o,{pref:d[d.length-1][1],prefEs:d[d.length-1][2],prefDay:d[d.length-1][0]})}return o};
+const reschedNodes=(brand,staffEn,staffEs,enter)=>({
+ rs:{enter:s=>enter(s),say:s=>[L(s,`No problem, I'll get that to the ${staffEn}. I can't move appointments myself, so they'll text you to set up the new time.`,`No hay problema, se lo paso ${aEs(staffEs)}. Yo no puedo mover citas, así que te van a escribir para acordar el nuevo horario.`),
+   ...(s.name?[]:[L(s,"What name is the appointment under?","¿A nombre de quién está la cita?")])],then:s=>s.name?'rsphone':null,
+  re:s=>L(s,"What name is the appointment under?","¿A nombre de quién está la cita?"),hint:s=>L(s,'Try "Sam Rivera"','Prueba "Sam Rivera"'),parse:v=>{const n=getName(v);return n?{set:{name:n},go:'rsphone'}:null}},
+ rsphone:{...phoneNode('rsdone'),skip:s=>s.phone?'rsdone':null,say:s=>[L(s,`Thanks, ${first(s.name)}. What's the best number for the ${staffEn} to text you?`,`Gracias, ${first(s.name)}. ¿A qué número te puede escribir ${staffEs}?`)]},
+ rsdone:{end:true,say:s=>[L(s,`Thanks, ${first(s.name)}. The ${staffEn} will text you at ${s.phone} to move your ${s.curAppt?s.curAppt[1]+' ':''}appointment${s.pref?`, and I noted that ${prefShow(s)} works for you`:''}.`,
+   `Gracias, ${first(s.name)}. ${cap(staffEs)} te va a escribir al ${s.phone} para mover tu cita${s.curAppt?' de '+s.curAppt[2]:''}${s.pref?`, y anoté que te queda ${prefShow(s)}`:''}.`),
+   L(s,"Until you hear from them, your current appointment stays as it is.","Hasta que te escriban, tu cita actual sigue igual."),
+   L(s,`Your info stays with ${brand} and is never shared.`,`Tu información se queda con ${brand} y nunca se comparte.`)]}});
+
+/* ---------- home services ---------- */
+const HOME={brand:'Lone Star Home Services',init:'LS',sub:'Pressure washing · sample',
+ staff:'owner',staffEs:'el dueño',fields:[['name','Name'],['phone','Phone'],['service','Service'],['details','Details / size'],['quote','Quote given'],['booked','Booked time'],['pref','Preferred time',1],['heads','Heads-up',1],['note','Note']],nodes:{}};
+const NOT=[[/\broof|techo/,'roofs','techos'],[/gutter|canalet/,'gutters','canaletas'],[/window|ventana/,'windows','ventanas'],[/fence|\bcerca\b|barda/,'fences','cercas'],
+  [/\bdeck/,'decks','terrazas de madera'],[/\bpool|alberca|piscina/,'pools','albercas'],[/solar/,'solar panels','paneles solares'],[/\b(car|cars|truck|boat|carro|coche|troca)\b/,'vehicles','vehículos'],
+  [/interior|inside|carpet|alfombra|adentro/,'indoor cleaning','limpieza de interiores']];
+HOME.side=(lc,s)=>{const no=NOT.filter(n=>n[0].test(lc));
+  if(no.length)return[L(s,`We don't do ${list(s,no.map(n=>n[1]))} right now, so I won't quote you on that. What we do offer is house washes, driveways and concrete.`,`Por ahora no hacemos ${list(s,no.map(n=>n[2]))}, así que no te voy a dar precio de eso. Lo que sí hacemos es lavado de casas, entradas y concreto.`)];
+  if(HOURS.test(lc))return[L(s,"I answer texts 24/7, and I can book you into any open time on our calendar.","Contesto mensajes 24/7, y te puedo agendar en cualquier horario libre de nuestro calendario.")];
+  if(AREA.test(lc))return[L(s,"We're based in Austin, TX.","Estamos en Austin, TX.")];
+  if(/insur|seguro|liabilit/.test(lc))return[L(s,"I don't want to guess on that one — insurance is exactly the kind of detail I won't make up. I can book you a free on-site quote, and the owner can go over all of that with you in person.","No quiero adivinar en eso — el seguro es justo el tipo de detalle que no voy a inventar. Te puedo agendar una cotización gratis en persona, y el dueño puede ver todo eso contigo en persona.")];
+  return /(need to|have to|gotta|should i|do i) be (home|there)|(tengo que|necesito|debo) estar/.test(lc)?[L(s,"Nope. We just need access to an outdoor water spigot, and we text before we arrive.","No. Solo necesitamos acceso a una llave de agua afuera, y te mandamos mensaje antes de llegar.")]
+  :/free.*(quote|estimate)|(quote|estimate).*free|gratis/.test(lc)?[L(s,"Yes, the on-site quote is always free.","Sí, la cotización en persona siempre es gratis.")]
+  :privacy.test(lc)?[L(s,"Your info stays with Lone Star Home Services and is never shared.","Tu información se queda con Lone Star Home Services y nunca se comparte.")]
+  :botq.test(lc)?[botLine(s,'Lone Star Home Services','owner')]:null};
+const RETURN=/\b(y'?all|you guys|you all|u guys|ya'?ll|you) (already |have |did |came |been )?(did|done|washed|cleaned|came|come|been|did my|out)\b.{0,40}\b(before|last|ago|again)\b|\b(used|hired|had) (you|y'?all|you guys)( guys)? (before|last)|\b(repeat|returning|past|previous|former) customer|\b(been|was) a customer|(wash|clean|do)\w* .{0,25}\bagain\b|\bya (me |nos )?(lavaron|limpiaron|vinieron)|el (año|verano) pasado|la vez pasada|otra vez/;
+const UNIT=/(sq\.? ?ft|square f|sqft|\bsf\b|feet|\bft\b|pies|stor(y|ies)|floors?|levels?|bed|br\b|pisos?|plantas?|niveles?|rec[aá]maras?|cuartos?|habitaciones?)/;
+const heads=(s,line)=>{const a=(s.headsList||[]).filter(x=>x!==line).concat(line);return{headsList:a,heads:a.join('; ')}};
+const sharedDetect=(v,lc,s,curId,cur,o,ack)=>{
+  const m=v.match(PH);if(m&&!s.phone&&curId!=='phone'&&curId!=='rsphone'&&curId!=='handoff')o.phone=fmtPhone(m[0]);
+  if(!cur.opts&&!HOURS.test(lc)&&!RESCHED.test(lc)&&curId!=='rs'){const p=prefOf(lc);if(p&&p.pref!==s.pref){Object.assign(o,p);
+    ack.push(L({...s,...o},`Noted, I'll put ${prefShow({...s,...o})} on your booking as your preferred time.`,`Anotado, pongo ${prefShow({...s,...o})} en tu cita como tu horario preferido.`))}}};
+HOME.detect=(v,lc,s,curId,cur)=>{const o={},ack=[];sharedDetect(v,lc,s,curId,cur,o,ack);let n=o.phone?1:0;
+  if(!s.service){const sv=svcOf(lc);if(sv){o.service=sv;n++}}else if(svcOf(lc))n++;
+  const rest=v.replace(PH,' ');
+  if(!s.size&&UNIT.test(lc)&&curId!=='hsize'&&curId!=='dsize'&&curId!=='unk'){const z=getSize(rest.replace(/\b\d{5}\b/g,' '));if(z){o.size=z;n++}}
+  if(!s.loc&&curId!=='zip'&&curId!=='unk'){const z=rest.match(/\b\d{5}\b/);if(z){o.loc=z[0];n++}}
+  if(o.size||o.loc){const sz=o.size||s.size,lo=o.loc||s.loc;o.details=[sz,lo].filter(Boolean).join(', ')}
+  if(!s.name&&!['quote','onsite','handoff','rs'].includes(curId)){const nm=nameIn(v,n>=2);if(nm)o.name=nm}
+  if(!s.returning&&RETURN.test(lc)){Object.assign(o,{returning:true},heads(s,'Returning customer (per customer, past job not looked up)'));
+    ack.push(L(s,"Welcome back, and thanks for coming back to us! I don't have your past job details here, so I'll grab a couple quick ones and flag you as a returning customer for the owner.",
+      "¡Bienvenido de vuelta, y gracias por regresar con nosotros! No tengo aquí los detalles de tu trabajo anterior, así que te pido un par de datos rápidos y le aviso al dueño que ya eres cliente."))}
+  return{set:o,ack}};
+HOME.pre=(v,s,lc,id)=>(!s.booked&&!s.resched&&id!=='rs'&&RESCHED.test(lc))?{set:reschedSet(lc,{}),go:'rs'}:null;
+const svcOf=lc=>/(drive ?way|concrete|patio|sidewalk|walkway|pavers?|entrada|cochera|concreto|cemento|banqueta|acera|garaje)/.test(lc)?'Driveway and concrete'
+  :/(house|siding|exterior|brick|home wash|my home|\bcasa\b|fachada|paredes)/.test(lc)?'House wash':null;
+const PUSH=/just (tell|give|send) me|ballpark|rough (price|number|idea)|how much|what('?s| is| does it) (the )?(price|cost)|\bprice\b|i (don'?t|dont) (want|wanna|care|feel like)|stop asking|not telling|solo (dime|d[ií]game|quiero)|cu[aá]nto|precio|ya no (me )?preguntes/;
+const pushAck=s=>[L(s,"Totally fair, nobody wants 20 questions. I just won't throw out a number that could be wrong.","Te entiendo, nadie quiere tantas preguntas. Solo que no voy a darte un número que podría estar mal."),
+  L(s,"The fastest way to a real price is a free on-site quote: no cost, no commitment, and you get an exact number.","Lo más rápido para un precio real es una cotización gratis en persona: sin costo, sin compromiso, y te damos un número exacto.")];
+const H=HOME.nodes;
+H.start={say:["Hi! This is Lone Star Home Services. I can quote and book you right here, any time. What do you need cleaned? We do house washes, driveways and concrete."],
+ re:s=>L(s,"Is it a house wash or a driveway/concrete job?","¿Es lavado de casa o de entrada/concreto?"),hint:s=>L(s,'Try "need my driveway cleaned"','Prueba "quiero lavar mi casa"'),
+ parse:(v,s,lc)=>{const sv=svcOf(lc);if(sv)return{set:{service:sv},go:sv==='House wash'?'hsize':'dsize'};
+  if(/(how much|price|cost|quote|cu[aá]nto|precio|cotiza)/.test(lc))return{say:[L(s,"It depends on the size of the job. Is it a house wash or a driveway/concrete job?","Depende del tamaño del trabajo. ¿Es lavado de casa o de entrada/concreto?")]};return null}};
+const sizeParse=(v,s,lc)=>{const z=getSize(v);if(z)return{set:{size:z,details:z},go:'zip'};if(PUSH.test(lc))return{set:{pushed:true},say:pushAck(s),go:'onsite'};if(IDK.test(lc))return{go:'unk'};return null};
+H.hsize={skip:s=>s.size?'zip':null,say:s=>[L(s,"Nice. About how big is the house? Square footage works, or stories and bedrooms.","¡Va! ¿Más o menos de qué tamaño es la casa? Sirven los pies cuadrados, o cuántos pisos y recámaras.")],
+ re:s=>L(s,"About how many square feet is the house? A guess is fine, or just say idk.","¿Cuántos pies cuadrados tiene la casa, más o menos? Un cálculo está bien, o dime \"no sé\"."),
+ hint:s=>L(s,'Try "about 2,000 sq ft" or "idk"','Prueba "2 pisos, 3 recámaras" o "no sé"'),parse:sizeParse};
+H.dsize={skip:s=>s.size?'zip':null,say:s=>[L(s,"Got it. About how big is the driveway? A rough square footage works.","Entendido. ¿Más o menos de qué tamaño es la entrada? Unos pies cuadrados aproximados sirven.")],
+ re:s=>L(s,"About how many square feet is the driveway? A guess is fine, or just say idk.","¿Cuántos pies cuadrados tiene la entrada, más o menos? Un cálculo está bien, o dime \"no sé\"."),
+ hint:s=>L(s,'Try "1500 sq ft" or "idk"','Prueba "1500 pies" o "no sé"'),parse:sizeParse};
+H.zip={skip:s=>s.loc?'quote':null,say:s=>[L(s,"Thanks. What's the address or zip code?","Gracias. ¿Cuál es la dirección o el código postal?")],re:s=>L(s,"What's the zip code or address for the job?","¿Cuál es el código postal o la dirección del trabajo?"),hint:s=>L(s,'Try "78704"','Prueba "78704"'),
+ parse:(v,s,lc)=>{const l=getLoc(v);if(l)return{set:{loc:l,details:[s.size,l].filter(Boolean).join(', ')},go:'quote'};if(PUSH.test(lc))return{go:'quote'};
+  if(IDK.test(lc))return{say:[L(s,"No problem, the zip code is enough.","No hay problema, con el código postal basta.")]};return null}};
+const range=s=>s.service==='House wash'?'$199 to $349':'$99 to $149';
+H.quote={then:s=>s.name?'phone':null,enter:s=>({details:[s.size,s.loc].filter(Boolean).join(', '),quote:range(s)}),
+ say:s=>{const zip=/^\d{5}$/.test(s.loc||'')?s.loc:'',hw=s.service==='House wash';return s.es?
+  [`Para ${hw?'lavar una casa':'una entrada'} de ese tamaño${zip?' en '+zip:''}, el precio va de ${range(s).replace(' to ',' a ')}.`,"El precio final se confirma antes de empezar, y la visita para cotizar es gratis.",s.name?`¿Apartamos un horario, ${first(s.name)}?`:"¿Quieres apartar un horario? ¿A nombre de quién lo pongo?"]
+  :[`For ${hw?'a house wash':'a driveway'} that size${zip?' in '+zip:''}, you're looking at ${range(s)}.`,"The final price is confirmed before any work starts, and the quote visit is free.",s.name?`Let's lock in a time, ${first(s.name)}.`:"Want to lock in a time? What name should I put it under?"]},
+ re:s=>L(s,"What name should I put the booking under?","¿A nombre de quién pongo la cita?"),hint:s=>L(s,'Try "Sam Rivera"','Prueba "Sam Rivera"'),parse:v=>{const n=getName(v);return n?{set:{name:n},go:'phone'}:null}};
+H.unk={skip:s=>s.loc?'onsite':null,say:s=>[L(s,"No problem, I won't guess a price.","No hay problema, no voy a adivinar un precio."),s.service==='House wash'
+  ?L(s,"Can you send the address or zip, a photo, or tell me how many stories and bedrooms?","¿Me puedes mandar la dirección o el código postal, una foto, o decirme cuántos pisos y recámaras tiene?")
+  :L(s,"Can you send the address or zip, or a photo of the area?","¿Me puedes mandar la dirección o el código postal, o una foto del área?")],
+ re:s=>L(s,"You can send a zip, a photo, or just say you're still not sure.","Puedes mandar un código postal, una foto, o decirme que todavía no sabes."),
+ hint:s=>s.service==='House wash'?L(s,'Try "2 stories, 3 bedrooms" or "still not sure"','Prueba "2 pisos, 3 recámaras" o "todavía no sé"'):L(s,'Try "78745" or "still not sure"','Prueba "78745" o "todavía no sé"'),
+ parse:(v,s,lc)=>{if(s.service==='House wash'){const z=getSize(v);if(z)return{set:{size:z,details:z},go:'zip'}}
+  if(PUSH.test(lc))return{set:{pushed:true},say:pushAck(s),go:'onsite'};
+  if(/(photo|pic|picture|image|foto)/.test(lc))return{say:[L(s,"Perfect. You can send it right after we book, and the owner will use it for your exact price.","Perfecto. La puedes mandar justo después de agendar, y el dueño la usará para darte el precio exacto.")],go:'onsite'};
+  const l=getLoc(v);if(l)return{set:{loc:l},say:[L(s,"Thanks. I won't guess from an address alone, so let's get someone out to measure.","Gracias. No voy a adivinar solo con la dirección, así que mandemos a alguien a medir.")],go:'onsite'};
+  if(IDK.test(lc)||/\b(still|nope|no|todav[ií]a|a[uú]n no)\b/.test(lc))return{go:'onsite'};return null}};
+H.onsite={then:s=>s.name?'phone':null,enter:s=>({details:s.loc?'Size unknown, '+s.loc:'Size unknown',quote:'Free on-site quote, no price guessed'}),
+ say:s=>s.pushed?[s.name?L(s,"I'll set that up now.","Te la agendo ahora."):L(s,"I'll set that up now. What name should I put it under?","Te la agendo ahora. ¿A nombre de quién la pongo?")]
+  :[L(s,"Easy. I'll book a free on-site quote so we can measure and give you an exact price. No guessing.","Listo. Te agendo una cotización gratis en persona para medir y darte un precio exacto. Sin adivinar."),...(s.name?[]:[L(s,"What name should I put it under?","¿A nombre de quién la pongo?")])],
+ re:s=>L(s,"What name should I put the booking under?","¿A nombre de quién pongo la cita?"),hint:s=>L(s,'Try "Sam Rivera"','Prueba "Sam Rivera"'),parse:v=>{const n=getName(v);return n?{set:{name:n},go:'phone'}:null}};
+H.phone={...phoneNode('slots'),skip:s=>s.phone?'slots':null};
+H.slots=slotNode(['Tue 9:00 AM','Tue 1:30 PM','Wed 10:00 AM'],s=>[L(s,"I have Tue 9:00 AM, Tue 1:30 PM or Wed 10:00 AM open on our calendar. Which works for you?","Tengo el martes a las 9:00 AM, el martes a las 1:30 PM o el miércoles a las 10:00 AM libres en el calendario. ¿Cuál te queda?")],
+ s=>L(s,'Try "the first one" or "wed at 10"','Prueba "el primero" o "miércoles a las 10"'),'done');
+H.done={end:true,say:s=>[L(s,`You're booked for ${s.booked}. A confirmation text is on its way to ${s.phone}.`,`Quedaste agendado para ${slotEs(s.booked)}. Te llega un mensaje de confirmación al ${s.phone}.`),
+  L(s,"You can send photos of the area here anytime so we come prepared.","Puedes mandar fotos del área por aquí cuando quieras para que lleguemos preparados."),
+  L(s,"Your info stays with Lone Star Home Services and is never shared.","Tu información se queda con Lone Star Home Services y nunca se comparte.")]};
+H.handoff=handoff;H.handoffDone=handoffDone('Lone Star Home Services');H.prefWait=prefWait('Lone Star Home Services');
+Object.assign(H,reschedNodes('Lone Star Home Services','owner','el dueño',s=>({service:'Reschedule request',booked:'Not changed, owner to text back',...(s.curAppt?heads(s,`Current appointment: ${s.curAppt[1]} (per customer)`):{})})));
+
+/* ---------- dentist ---------- */
+const DENT={brand:'Sample Dental',init:'SD',sub:'Dental office · sample',
+ staff:'front desk',staffEs:'la recepción',fields:[['name','Name'],['phone','Phone'],['patient','Patient'],['need','Need'],['ins','Insurance'],['booked','Booked time'],['bookedBy','Booked by'],['pref','Preferred time',1],['heads','Heads-up',1],['note','Note']],nodes:{}};
+const EMERG=/(knock(ed)? out|fell out|came out|lost (a|my) tooth|broke|broken|crack|chip|bleed|blood|swell|swollen|severe|tooth ?ache|throb|abscess|infect|emergency|pain|hurt|\bache|se (me |le )?(cay[oó]|sali[oó])|tumb[oó]|\brot[oa]\b|quebr|astill|sangr|hinch|absceso|punzante|dolor|duele|urgencia|emergencia)/;
+const needOf=lc=>/(knock|fell out|came out|lost (a|my) tooth|cay[oó]|sali[oó]|tumb)/.test(lc)?'Knocked-out tooth':/(broke|crack|chip|\brot[oa]\b|quebr|astill)/.test(lc)?'Broken or chipped tooth'
+  :/(bleed|blood|sangr)/.test(lc)?'Bleeding':/(swell|swollen|abscess|infect|hinch|absceso)/.test(lc)?'Swelling':'Tooth pain';
+const REL_ES={kid:'tu hijo',son:'tu hijo',daughter:'tu hija',child:'tu hijo',boy:'tu niño',girl:'tu niña',baby:'tu bebé',toddler:'tu niño',mom:'tu mamá',mother:'tu mamá',dad:'tu papá',father:'tu papá',wife:'tu esposa',husband:'tu esposo',grandma:'tu abuela',grandpa:'tu abuelo'};
+const ES_REL={hijo:'son',hija:'daughter',niño:'kid',niña:'kid',nino:'kid',nina:'kid',bebé:'baby',bebe:'baby',mamá:'mom',mama:'mom',papá:'dad',papa:'dad',esposa:'wife',esposo:'husband',abuela:'grandma',abuelo:'grandpa'};
+const KIDS=['kid','son','daughter','child','boy','girl','baby','toddler'];
+const relOf=lc=>{let m=lc.match(/\bfor my (kids?|son|daughter|child|boy|girl|baby|toddler|mom|mother|dad|father|wife|husband|grandma|grandpa)\b|\bmy (son|daughter|kids?|child)('s)?\b/);
+  if(m){const w=(m[1]||m[2]).replace(/s$/,'').replace(/^kid$/,'kid');return w}
+  m=lc.match(/\bmi (hij[oa]|niñ[oa]|nin[oa]|beb[eé]|mam[aá]|pap[aá]|espos[oa]|abuel[oa])(?![a-zà-ÿ])/);return m?ES_REL[m[1]]:null};
+const NOINS=/(no|don'?t have|dont have|without|w\/o|not using|no tengo|sin)( any| a| dental| el)* (dental )?(insurance|seguro)|uninsured|self.?pay|pay (out of pocket|cash)|sin seguro/;
+const PLANS=[[/medicaid/,'Medicaid'],[/medicare/,'Medicare'],[/\bdelta( dental)?\b/,'Delta Dental'],[/\bcigna\b/,'Cigna'],[/\baetna\b/,'Aetna'],[/met ?life/,'MetLife'],[/\bhumana\b/,'Humana'],
+  [/united ?health(care)?|\buhc\b/,'UnitedHealthcare'],[/blue ?cross|\bbcbs\b/,'Blue Cross Blue Shield'],[/ameritas/,'Ameritas'],[/dentaquest/,'DentaQuest'],[/\bmcna\b/,'MCNA'],[/tricare/,'TRICARE'],[/\bgeha\b/,'GEHA'],[/careington/,'Careington'],[/sun ?life/,'Sun Life']];
+const planOf=lc=>{const p=PLANS.find(x=>x[0].test(lc));return p?p[1]:null};
+const PLANQ=/(take|accept|cover|in.?network|work with|go with|use|aceptan|toman|reciben|cubre|trabajan con)|\?/;
+const ANX=/(terrified|scared|afraid|nervous|anxious|anxiety|\bfear|phobia|freak(ing)? out|panic|hate (the |going to the )?dentist|sedat|laughing gas|nitrous|put me (to sleep|under)|knock me out|miedo|nervios|ansiedad|p[aá]nico|sedaci[oó]n|sedar)/;
+const SED=/(sedat|laughing gas|nitrous|put me (to sleep|under)|knock me out|sedaci[oó]n|sedar)/;
+const WHITE=/(whiten|bleach|blanquea|blanqueamiento)/;
+DENT.detect=(v,lc,s,curId,cur)=>{const o={},ack=[];sharedDetect(v,lc,s,curId,cur,o,ack);if(!s.ins&&NOINS.test(lc))o.ins='None (self-pay)';
+  if(!s.rel){const r=relOf(lc);if(r)Object.assign(o,{rel:{en:r,es:REL_ES[r]},relNew:true,bookedBy:KIDS.includes(r)?`Parent, for their ${r}`:`Family member, for their ${r}`})}
+  if(!s.ins&&!o.ins&&((curId!=='ins'&&curId!=='insunk')||PLANQ.test(lc))){const p=planOf(lc);if(p)o.ins=`${p}, office to verify`}
+  if(!s.name&&!s.rel&&!o.rel&&!['name','rs','handoff'].includes(curId)){const nm=nameIn(v,!!(o.phone&&(needWord(lc)||NEWP.test(lc)||OLDP.test(lc))));if(nm)o.name=nm}
+  if(!s.anxious&&ANX.test(lc)){const sed=SED.test(lc);Object.assign(o,{anxious:true},heads(s,sed?'Anxious patient, asked about sedation. Front desk to discuss comfort options':'Anxious patient, front desk to discuss comfort options'));
+    ack.push(sed?L(s,"That's really common, and you're not alone. I can't confirm which sedation or comfort options the office offers, but I'll flag you as an anxious patient so the front desk can go over them with you before your visit.",
+        "Es muy común, y no eres el único. No puedo confirmar qué opciones de sedación o comodidad ofrece la oficina, pero te marco como paciente nervioso para que la recepción las platique contigo antes de tu cita.")
+      :L(s,"That's really common, and you're not alone. I'll flag it so the front desk can talk you through comfort options before your visit.","Es muy común, y no eres el único. Lo anoto para que la recepción te platique las opciones de comodidad antes de tu cita."))}
+  return{set:o,ack}};
+DENT.pre=(v,s,lc,id)=>(!s.urgent&&!s.booked&&id!=='start'&&id!=='urgent'&&EMERG.test(lc))?{set:{need:needOf(lc),urgent:true},go:'urgent'}
+  :(!s.booked&&!s.resched&&!s.urgent&&id!=='rs'&&RESCHED.test(lc))?{set:reschedSet(lc,{}),go:'rs'}:null;
+DENT.side=(lc,s)=>/(how much|what does .* cost|cost of|price|cu[aá]nto|precio)/.test(lc)?[WHITE.test(lc)?L(s,"The exact whitening price is confirmed with you before your visit, so there are no surprises. I can book you a whitening consult so the dentist can go over your options.","El precio exacto del blanqueamiento se confirma contigo antes de tu cita, sin sorpresas. Te puedo agendar una consulta de blanqueamiento para que el dentista te explique las opciones."):s.ins==='None (self-pay)'?L(s,"No problem without insurance. The exact self-pay price is confirmed with you before your visit, so there are no surprises.","No hay problema sin seguro. El precio exacto sin seguro se confirma contigo antes de tu cita, sin sorpresas."):L(s,"The exact price is confirmed with you before your visit, so there are no surprises.","El precio exacto se confirma contigo antes de tu cita, sin sorpresas.")]
+  :HOURS.test(lc)?[L(s,"I answer texts 24/7, and I can book you into any open time on the office calendar.","Contesto mensajes 24/7, y te puedo agendar en cualquier horario libre de la oficina.")]
+  :AREA.test(lc)?[L(s,"We're in Austin, TX.","Estamos en Austin, TX.")]
+  :(planOf(lc)&&PLANQ.test(lc))?[L(s,`We work with most dental plans, and the office will check your ${planOf(lc)} coverage before your visit. I can't confirm coverage here.`,`Trabajamos con la mayoría de los planes dentales, y la oficina revisa tu cobertura de ${planOf(lc)} antes de tu cita. No puedo confirmar la cobertura por aquí.`)]
+  :/(take|accept).*insurance|insurance.*(take|accept)|(aceptan|toman|reciben).*seguro/.test(lc)?[L(s,"I can't confirm coverage here, but the office checks it before your visit.","No puedo confirmar la cobertura por aquí, pero la oficina la revisa antes de tu cita.")]
+  :privacy.test(lc)?[L(s,"Your info stays with Sample Dental and is never shared.","Tu información se queda con Sample Dental y nunca se comparte.")]
+  :botq.test(lc)?[botLine(s,'Sample Dental','front desk')]:null;
+const who=s=>s.rel?L(s,`your ${s.rel.en}`,s.rel.es):L(s,'you','ti');
+const askPatient=s=>s.rel?L(s,`Is your ${s.rel.en} a new or existing patient?`,`¿${cap(s.rel.es)} es paciente nuevo o ya ha venido antes?`):L(s,"Are you a new or existing patient?","¿Eres paciente nuevo o ya has venido antes?");
+const NEWP=/(\bnew\b|first time|never been|haven'?t been|not a patient|nuev[oa]|primera vez|nunca (he|ha) (ido|venido))/,
+  OLDP=/(existing|been (there|before|in)|returning|current|already|regular|\byes\b|ya (soy|es|he ido|ha ido|he venido|ha venido|fui|fue)|existente|de antes|(?<![a-zà-ÿ])s[ií](?![a-zà-ÿ]))/;
+const needWord=lc=>{const w=WHITE.test(lc),c=/(clean|limpieza|limpiar)/.test(lc),k=/(check|exam|revisi[oó]n|chequeo|examen)/.test(lc);
+  return w?(c?'Cleaning and whitening consult':'Whitening consult'):c&&k?'Cleaning and checkup':c?'Cleaning':k?'Checkup':null};
+const D=DENT.nodes;
+D.start={say:["Hi! Thanks for reaching out to Sample Dental. Are you a new or existing patient?"],re:askPatient,hint:s=>L(s,'Try "new" or "my tooth got knocked out"','Prueba "soy nuevo" o "me duele una muela"'),
+ parse:(v,s,lc)=>{const o={};if(EMERG.test(lc)&&!s.urgent){o.need=needOf(lc);o.urgent=true}else if(!s.need){const n=needWord(lc);if(n)o.need=n}
+  const p=NEWP.test(lc)?'New':OLDP.test(lc)?'Existing':null;const has={...s,...o};
+  if(p){o.patient=p;return{set:o,go:st=>st.urgent?'urgent':st.need?'ins':'need'}}
+  if(o.urgent)return{set:o,say:[L(s,"I'm sorry you're dealing with that. We'll get you in fast.","Siento mucho que estés pasando por eso. Te vamos a atender rápido."),L(s,"Quick question first: ","Primero una pregunta rápida: ")+askPatient(has).replace(/^¿/,'¿')]};
+  if(!o.urgent&&!o.need&&!s.relNew&&/\b(book|appointment|appt|schedule|come in|get in|cita|agendar)\b/.test(lc))return{say:[L(s,"Happy to get you booked.","Con gusto te agendo.")+' '+askPatient(has)]};
+  if(o.need||s.relNew)return{set:o,say:[(s.sideHit?'':L(has,`Sure, I can help with that.`,`Claro, te ayudo con eso.`)+' ')+askPatient(has)]};return null}};
+D.need={say:s=>[s.rel?L(s,`What does your ${s.rel.en} need?`,`¿Qué necesita ${s.rel.es}?`):L(s,"What can we help with?","¿En qué te podemos ayudar?")],
+ re:s=>L(s,"Is it a cleaning, a checkup, or tooth pain?","¿Es limpieza, revisión o dolor de dientes?"),hint:s=>L(s,'Try "cleaning" or "my tooth is chipped"','Prueba "limpieza" o "se me rompió un diente"'),
+ skip:s=>s.need?'ins':null,parse:(v,s,lc)=>{if(EMERG.test(lc))return{set:{need:needOf(lc),urgent:true},go:'urgent'};const n=needWord(lc);return n?{set:{need:n},go:'ins'}:null}};
+D.urgent=slotNode(['Today 11:30 AM','Today 3:15 PM'],s=>{const out=[s.rel?L(s,`I'm sorry your ${s.rel.en} is dealing with that. Let's get them seen today.`,`Siento mucho lo de ${s.rel.es}. Vamos a atenderle hoy mismo.`)
+    :L(s,"I'm sorry you're dealing with that. Let's get you seen today.","Siento mucho que estés pasando por eso. Vamos a atenderte hoy mismo.")];
+  if(s.need==='Knocked-out tooth')out.push(L(s,"If you have the tooth, hold it by the top (not the root), keep it in milk, and bring it with you.","Si tienen el diente, agárrenlo por la parte de arriba (no por la raíz), guárdenlo en leche y tráiganlo."));
+  if(s.need==='Swelling')out.push(L(s,"If the swelling makes it hard to breathe or swallow, call 911.","Si la hinchazón dificulta respirar o tragar, llamen al 911."));
+  out.push(L(s,"I have same-day openings at 11:30 AM or 3:15 PM. Which works?","Tengo espacio hoy a las 11:30 AM o a las 3:15 PM. ¿Cuál te queda?"));return out},
+ s=>L(s,'Try "11:30" or "the later one"','Prueba "11:30" o "la más tarde"'),'ins');
+D.ins={freeText:true,skip:s=>s.ins?'name':null,say:s=>[L(s,"Who's your dental insurance provider?","¿Cuál es tu seguro dental?")],re:s=>L(s,"Who's your dental insurance provider? If you're not sure, just say idk.","¿Cuál es tu seguro dental? Si no estás seguro, dime \"no sé\"."),
+ hint:s=>L(s,'Try "Delta Dental PPO" or "idk"','Prueba "Delta Dental PPO" o "no sé"'),
+ parse:(v,s,lc)=>{if(IDK.test(lc))return{go:'insunk'};
+  if(/(at (my|the) visit|check it|en la cita|en la visita|lo revisan)/.test(lc))return{set:{ins:'Check at visit, no coverage guessed'},go:'name'};
+  if(s.ins||/(no insurance|none|don'?t have|uninsured|self.?pay|cash|^no$|no tengo|sin seguro|ninguno|efectivo)/.test(lc))return{set:{ins:s.ins||'None (self-pay)'},go:'name'};
+  const t=v.trim().replace(/^(it's|its|it is|i have|i've got|we have|tengo|es|es el)\s+/i,'');
+  if(/[a-z]{3}/i.test(t)&&t.length<=40&&!/\?/.test(t))return{set:{ins:t.replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\b(ppo|hmo|dhmo|epo)\b/gi,m=>m.toUpperCase())},go:'name'};return null}};
+D.insunk={freeText:true,say:s=>[L(s,"No problem, I won't guess your coverage.","No hay problema, no voy a adivinar tu cobertura."),L(s,"You can tell me the name on the card, send a photo of it, or we can check it at your visit.","Puedes decirme el nombre que aparece en la tarjeta, mandar una foto, o lo revisamos en tu cita.")],
+ re:s=>L(s,"Want to send the name on the card, or should we just check it at your visit?","¿Me mandas el nombre en la tarjeta, o lo revisamos en tu cita?"),hint:s=>L(s,'Try "check it at my visit"','Prueba "lo revisan en la cita"'),
+ parse:(v,s,lc)=>{if(/(visit|later|in person|appointment|when i come|check it|en la cita|en la visita|cuando vaya|despu[eé]s|en persona|revis)/.test(lc)||IDK.test(lc))return{set:{ins:'Check at visit, no coverage guessed'},go:'name'};
+  if(/(photo|pic|picture|image|foto)/.test(lc))return{set:{ins:'Card photo coming after booking'},say:[L(s,"Great, send it here right after we book.","Perfecto, mándala por aquí justo después de agendar.")],go:'name'};
+  const n=getName(v);return n?{set:{ins:'Name on card: '+n},go:'name'}:null}};
+D.name={freeText:true,skip:s=>s.name?'phone':null,say:s=>[s.rel?L(s,`What's your ${s.rel.en}'s full name?`,`¿Cuál es el nombre completo de ${s.rel.es}?`):L(s,"What's the patient's full name?","¿Cuál es el nombre completo del paciente?")],
+ re:s=>s.rel?L(s,`What's your ${s.rel.en}'s full name?`,`¿Cuál es el nombre completo de ${s.rel.es}?`):L(s,"What's the patient's full name?","¿Cuál es el nombre completo del paciente?"),
+ hint:s=>L(s,'Try "Sam Rivera"','Prueba "Sam Rivera"'),parse:v=>{const n=getName(v);return n?{set:{name:n},go:'phone'}:null}};
+D.phone={...phoneNode(s=>s.booked?'done':'slots'),skip:s=>s.phone?(s.booked?'done':'slots'):null};
+D.slots=slotNode(['Mon 8:00 AM','Tue 2:00 PM','Thu 9:30 AM'],s=>[L(s,"I have Mon 8:00 AM, Tue 2:00 PM or Thu 9:30 AM open. Which works best?","Tengo el lunes a las 8:00 AM, el martes a las 2:00 PM o el jueves a las 9:30 AM. ¿Cuál te queda mejor?")],
+ s=>L(s,'Try "tuesday" or "the first one"','Prueba "el martes" o "el primero"'),'done');
+D.done={end:true,enter:s=>s.rel?null:{bookedBy:'Patient'},say:s=>{const b=s.booked;
+  return[s.rel?L(s,`${first(s.name)} is all set for ${b.replace(/^Today/,'today')}. A confirmation text is on its way to ${s.phone}.`,`Listo, ${first(s.name)} quedó para ${slotEs(b)}. Te llega un mensaje de confirmación al ${s.phone}.`)
+    :L(s,`You're all set for ${b.replace(/^Today/,'today')}. A confirmation text is on its way to ${s.phone}.`,`Listo, quedaste para ${slotEs(b)}. Te llega un mensaje de confirmación al ${s.phone}.`),
+   ...(s.urgent?[L(s,"If it gets worse before then, text us here.","Si empeora antes de la cita, escríbenos por aquí.")]:[]),
+   L(s,"Your info stays with Sample Dental and is never shared.","Tu información se queda con Sample Dental y nunca se comparte.")]}};
+D.handoff=handoff;D.handoffDone=handoffDone('Sample Dental');D.prefWait=prefWait('Sample Dental');
+Object.assign(D,reschedNodes('Sample Dental','front desk','la recepción',s=>({need:'Reschedule request',patient:'Existing',booked:'Not changed, front desk to text back',...(s.curAppt?heads(s,`Current appointment: ${s.curAppt[1]} (per patient)`):{})})));
+
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function mount(root,cfg){
+  const phone=el('div','phone'),head=el('div','ph-head'),av=el('div','av',cfg.init),whoEl=el('div');
+  whoEl.append(el('b',null,cfg.brand),el('small',null,cfg.sub));head.append(av,whoEl,el('span','live','Online now'));
+  const log=el('div','log');log.setAttribute('aria-live','polite');
+  const hintRow=el('div','hintrow'),hint=el('span','hint'),again=el('button','restart','Start over');again.type='button';hintRow.append(hint,again);
+  const form=el('form','ph-form'),inp=el('input'),send=el('button',null,'Send');
+  inp.placeholder='Text message';inp.setAttribute('aria-label','Text as the customer');inp.autocomplete='off';inp.enterKeyHint='send';send.type='submit';
+  form.append(inp,send);phone.append(head,log,hintRow,form);
+  const card=el('aside','lead-card'),ch=el('div','lc-head'),badge=el('span','badge','Waiting for customer');
+  ch.append(el('h3',null,'What the owner receives'),badge);card.append(ch);
+  const rows={};
+  for(const [k,l,opt] of cfg.fields){const r=el('div','lc-row'),v=el('b','empty','–');r.append(el('span',null,l),v);if(opt)r.hidden=true;card.append(r);rows[k]={r,v,opt}}
+  const foot=el('p','lc-foot','Fills in live as EVA talks.');card.append(foot);
+  root.append(phone,card);
+  let st={},cur=null,curId='',busy=false,ended=false,misses=0,timers=[];
+  const val=x=>typeof x==='function'?x(st):x;
+  const show=(k,v)=>{const x=rows[k];if(!x)return;x.r.hidden=false;x.v.textContent=v;x.v.classList.remove('empty');x.r.classList.remove('flash');void x.r.offsetWidth;x.r.classList.add('flash')};
+  const setFoot=()=>{foot.textContent=(ended?(st.handoff?'Sent to the owner to text back.':'Sent to the owner the moment it was booked.'):'Fills in live as EVA talks.')+(st.es?' Customer texted in Spanish.':'')};
+  const apply=o=>{if(!o)return;Object.assign(st,o);for(const k in o)if(typeof o[k]==='string')show(k,o[k]);
+    if(o.urgent&&rows.need){rows.need.r.classList.add('urgent');badge.textContent='Urgent, same day';badge.className='badge new'}
+    if(o.handoff){badge.textContent='Text back needed';badge.className='badge new'}
+    if(o.resched||(o.handoff&&st.resched)){badge.textContent='Reschedule request';badge.className='badge new'}
+    if(o.es)setFoot()};
+  const scroll=()=>{log.scrollTop=log.scrollHeight};
+  const setHint=()=>{hint.textContent=ended?(st.cancelled?'Cancelled. Start over to try another path.':'Demo finished. Start over to try another path.'):(val(cur.hint)||'')};
+  function botSay(lines,done){busy=true;let i=0;
+    const next=()=>{if(i>=lines.length){busy=false;done&&done();return}
+      const t=el('div','typing');t.append(el('i'),el('i'),el('i'));log.append(t);scroll();
+      timers.push(setTimeout(()=>{t.remove();log.append(el('div','msg bot',lines[i++]));scroll();next()},reduce?0:550+Math.min(lines[i].length*8,500)))};
+    next()}
+  function run(id){const sk=cfg.nodes[id].skip&&cfg.nodes[id].skip(st);if(sk)return run(sk);curId=id;cur=cfg.nodes[id];misses=0;apply(cur.enter&&cur.enter(st));
+    botSay(val(cur.say),()=>{const nx=cur.then&&cur.then(st);if(nx)return run(nx);if(cur.end){ended=true;if(!st.handoff){badge.textContent=st.urgent?'Urgent lead booked':'New lead booked';badge.className='badge new'}setFoot()}setHint()})}
+  function follow(r,pre){apply(r.set);const lines=[...(pre||[]),...(r.say||[])];
+    if(r.go){const g=val(r.go);lines.length?botSay(lines,()=>run(g)):run(g)}else botSay(lines.length?lines:[val(cur.re)],setHint)}
+  form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy||!cur)return;inp.value='';const raw=v.toLowerCase(),lc=fixTypos(raw);
+    if(/^(restart|start over|reset|empezar de nuevo)[.!]?$/.test(lc)){reset();return}
+    log.append(el('div','msg me',v));scroll();
+    if(!st.es&&ES.test(raw))apply({es:true});
+    if(!st.cancelled&&(ended?/\bcancel/.test(lc):CANCEL.test(lc))){const was=st.booked&&!st.handoff?st.booked:null;ended=true;st.cancelled=true;
+      show('booked',was?`Cancelled (was ${was})`:'Cancelled by customer');badge.textContent='Cancelled';badge.className='badge';
+      foot.textContent=(was?'Customer cancelled their booking.':'Customer cancelled. Nothing booked.')+(st.es?' Customer texted in Spanish.':'');
+      botSay([was?L(st,`Done, your ${was.replace(/^Today/,'today')} appointment is cancelled.`,`Listo, tu cita de ${slotEs(was)} quedó cancelada.`):L(st,"No problem, I've cancelled that.","No hay problema, ya lo cancelé."),
+        L(st,"If you change your mind, just text us here anytime.","Si cambias de opinión, escríbenos por aquí cuando quieras.")],setHint);return}
+    if(ended&&st.booked&&!st.handoff&&!st.resched&&RESCHED.test(lc)){const was=st.booked;st.resched=true;show('booked',`Reschedule requested (was ${was})`);
+      badge.textContent='Reschedule request';badge.className='badge new';foot.textContent=`Customer asked to reschedule. Sent to the ${cfg.staff} to text back.`+(st.es?' Customer texted in Spanish.':'');
+      botSay([L(st,`No problem. I can't move it myself, but the ${cfg.staff} will text you at ${st.phone} to set a new time.`,`No hay problema. Yo no puedo moverla, pero ${cfg.staffEs} te va a escribir al ${st.phone} para acordar un nuevo horario.`),
+        L(st,`Until then, your ${was.replace(/^Today/,'today')} appointment stays as it is.`,`Mientras tanto, tu cita de ${slotEs(was)} sigue igual.`)],setHint);return}
+    if(ended&&st.cancelled){botSay([L(st,"No problem. If you change your mind, just text us here anytime.","No hay problema. Si cambias de opinión, escríbenos por aquí cuando quieras.")],setHint);return}
+    if(ended){botSay([L(st,"You're all set! If you need anything else, just text this number.","¡Todo listo! Si necesitas algo más, solo escribe a este número.")],setHint);return}
+    if(GREET.test(lc)){botSay([L(st,"Hi!","¡Hola!")+' '+val(cur.re)],setHint);return}
+    const dt=cfg.detect(v,lc,st,curId,cur);const got=Object.keys(dt.set).length>0;apply(dt.set);const ack=dt.ack;
+    const sd=cfg.side(lc,st);st.sideHit=!!sd;const pre=[...ack,...(sd||[])];
+    const pr=cfg.pre&&cfg.pre(v,st,lc,curId),r=pr||((sd||(cur.freeText&&ack.length))&&(cur.freeText||/\?\s*$/.test(v))&&!cur.opts?null:cur.parse(v,st,lc,curId));st.relNew=false;st.sideHit=false;
+    if(r){follow(r,pre);return}
+    const sk=cur.skip&&cur.skip(st);if(sk){follow({go:sk},pre);return}
+    if(pre.length||got){botSay([...pre,val(cur.re)],setHint);return}
+    misses++;
+    if(misses>=2&&!cur.noHandoff){apply({note:`EVA couldn't help with: "${v.length>80?v.slice(0,77)+'...':v}"`});
+      follow({go:st.name&&st.phone?'handoffDone':'handoff'},null);return}
+    botSay(val(cur.miss)||[L(st,"Sorry, I didn't quite get that. ","Perdón, no entendí bien. ")+val(cur.re)],setHint)});
+  function reset(){timers.forEach(clearTimeout);timers=[];st={staff:cfg.staff,staffEs:cfg.staffEs};ended=false;log.replaceChildren();busy=false;
+    for(const k in rows){rows[k].v.textContent='–';rows[k].v.className='empty';rows[k].r.classList.remove('urgent','flash');if(rows[k].opt)rows[k].r.hidden=true}
+    badge.textContent='Waiting for customer';badge.className='badge';setFoot();run('start')}
+  again.onclick=reset;
+  reset();
+}
+/* EVA's own phone line: leave empty until the number is bought */
+const EVA_NUMBER='';
+if(EVA_NUMBER){const n=EVA_NUMBER.replace(/\D/g,'').slice(-10),a=document.getElementById('eva-num');a.href='sms:+1'+n;a.textContent=`Text EVA at (${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`;a.hidden=false;document.getElementById('eva-soon').hidden=true}
+/* Missed-texts cost calculator */
+(function(){const $=id=>document.getElementById(id),m=$('c-miss'),j=$('c-job'),r=$('c-rate');if(!m)return;
+const f=v=>'$'+Math.round(v).toLocaleString('en-US');
+function calc(){const miss=+m.value,job=+j.value,rate=+r.value/100,wk=miss*job*rate;
+$('o-miss').textContent=miss;$('o-job').textContent=f(job);$('o-rate').textContent=r.value+'%';
+$('r-mo').textContent=f(wk*52/12);$('r-yr').textContent=f(wk*52);
+const k=Math.ceil(149/job);$('r-pay').textContent='EVA is $149 a month. She pays for herself by saving '+(k===1?'a single missed job':k+' missed jobs')+' a month.'}
+[m,j,r].forEach(x=>x.addEventListener('input',calc));calc()})();
+mount(document.getElementById('d-home'),HOME);
+mount(document.getElementById('d-dent'),DENT);
+const tabs=[...document.querySelectorAll('.tab')];
+const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}}});
+}
+/* SITE CHAT (free scripted version): EVA's answers run entirely in the visitor's browser.
+   No API key, no server, nothing the visitor types leaves this page. Answers use only
+   verified EVA facts and the brief's example Q&As; anything unmatched gets the never-guess fallback. */
+(function(){
+  const BOOK='https://calendar.app.google/2x9gBtT7jL5hNLJM6', MAIL='evaresponds@gmail.com', CAP=25, KEY='eva-site-chat-v1';
+  const GREET="Hi, I'm EVA — the AI receptionist. Ask me anything about how I work.";
+  const WRAP="That's all the questions I can take in one chat, but I loved this. The best next step is a quick setup call, and the 7-day pilot is free: "+BOOK;
+  const FALLBACKS=[
+    "Ha \u2014 that one I can't answer, and I'd rather say so than make something up. What I can help with: pricing, the free 7-day pilot, how your number works, and booking. Or talk it through on a setup call: "+BOOK+" \u2014 or email "+MAIL+".",
+    "That one's outside what I know, so I won't wing it. Ask me about pricing, the free pilot, your number, or booking \u2014 or grab a setup call and ask there: "+BOOK+".",
+    "I don't have that one, and I don't do made-up answers. My topics: pricing, the free 7-day pilot, how I work with your number, and booking. Setup call if you want the rest: "+BOOK+"."
+  ];
+  let fbN=0;
+  const RULES=[
+    [/customer.*insur|insur.*customer/i,"Then I don't guess. I ask for the details I'd need — or offer to book them a free on-site quote — instead of making something up. EVA never guesses. Never guessed. Ever."],
+    [/guess|don'?t know|not know|unsure|can'?t answer/i,"Then I don't guess. I ask for the details I'd need — or offer to book them a free on-site quote — instead of making something up. EVA never guesses. Never guessed. Ever."],
+    [/insur|insurnace|liabilit/i,"I don't have that detail, and I never guess — that's kind of my whole thing. It's a great question for the setup call, want me to drop you the booking link?"],
+    [/after the pilot|keep (you|eva|her|it) after|if i (say yes|keep)/i,"You pay the $88 setup, we do a full 15-minute setup call, texting goes live on your own number, and the $149/month starts at go-live."],
+    [/piloto|prueba gratis|gratis/i,"7 días gratis, solo voz, hasta 25 llamadas. Empieza con una llamada corta de 10 minutos para tomar tus datos — sin pago de instalación, sin registro, sin compromiso. Si te quedas conmigo después, ahí es cuando va la instalación de $88 y la llamada completa de configuración."],
+    [/cancel/i,"You can cancel anytime."],
+    [/pilot|trial|catch|try (you|eva|her|it|free)|\bfree\b/i,"7 days free, voice only, up to 25 calls. It starts with a quick 10-minute info grab — no setup fee, no registration, no commitment. If you keep me after, that's when the $88 setup and full setup call happen."],
+    [/my prices|my hours|know my|where do you get|tell you my/i,"You do. On the setup call you give me your prices, hours, and the details you want me to use — I only quote what you've told me, and I never make numbers up."],
+    [/credit card|how do i pay|how can i pay|pay you|payment method|venmo|zelle/i,"For the $88 setup: Venmo or Zelle, right on the setup call — or a check if you prefer. No card needed."],
+    [/price|prcie|cost|how much|fee|pricing|plan|charge|\bpay\b/i,"One plan: $88 setup, then $149 a month starting when I go live. And you don't pay anything to try me — the 7-day pilot is free. Want the link to set it up?"],
+    [/cu[aá]nto tiempo|tarda|demora/i,"Poco: la llamada de configuración dura 15 minutos, y para el piloto es una llamada corta de 10 minutos para tomar tus datos."],
+    [/cu[aá]nto|precio|cuesta/i,"Un solo plan: $88 de instalación, luego $149 al mes desde que empiezo a trabajar. Y no pagas nada por probarme: el piloto de 7 días es gratis."],
+    [/language|english/i,"English and Spanish — I can help your customers in either one."],
+    [/spanish|espa[ñn]ol/i,"¡Claro! Puedo ayudarte en español. Pregúntame por el precio o por el piloto gratis de 7 días."],
+    [/landline|voip/i,"Yes — landlines and VoIP numbers are the easy case: texting gets hosted under your business name and your calls stay exactly as they are."],
+    [/celular/i,"Eso funciona, con un paso extra: un número celular se puede portar (tarda 1–2 semanas) o puedes tomar un número nuevo — la mayoría de los clientes con celular toman el número nuevo para no esperar."],
+    [/cell|mobile/i,"That works too, with one extra step: a cell number can be ported over (about 1–2 weeks) or you can take a new number — most cell clients just take the new number so there's no wait."],
+    [/your (phone )?number|what'?s the (phone )?number/i,"You can call or text (512) 646-9579, or email "+MAIL+"."],
+    [/number|keep my|existing|port/i,"You keep it. By default I run on your existing business number: texting gets hosted under your own business name while your calls stay with your current carrier, so customers keep texting the number they already know."],
+    [/as my|my (business )?name|in my name|brand/i,"Yes — I answer as your business. Texting is hosted under your own business name and number, so your customers see you, not a call center."],
+    [/take (a )?message|leave (a )?message|messages for me/i,"Yes — if I can't answer something, I never guess: I take the customer's name, number, and what they need, and pass it straight to you."],
+    [/hand ?off|talk to a (human|person)|real person|speak to (a|some)|human being|the owner|a manager|the manager/i,"Of course \u2014 for a human, you want Jagger, the guy behind EVA. Call or text him at (512) 646-9579, or book a setup call with him here: "+BOOK],
+    [/stand for|eva mean|does eva mean/i,"Every Voice Answered — that's what EVA stands for, and it's literally the job: every call and text your business gets, answered."],
+    [/who (made|built|runs|owns)|your company/i,"EVA is a small Austin operation — built and run locally, not a call center and not a big corporation."],
+    [/robot|\bbot\b|are you (an )?ai|artificial/i,"Yep — I'm EVA, an AI receptionist, and this chat is a live demo. Everything I'm doing with you right now — answering instantly, explaining prices, offering to book — is what I'd do for your customers."],
+    [/appointment|calendar|schedul|booking/i,"Straight into the calendar you already use — usually Google Calendar. If you're on a different system, I take the customer's info and send you the booking details so nothing falls through the cracks."],
+    [/what do you need|to start|getting started|need from me/i,"Just a quick setup call: "+BOOK+" — for the pilot it's only a 10-minute info grab: your prices, your hours, and where bookings should go."],
+    [/setup|set up|get started|sign up|\bbook/i,"You can grab a 15-minute setup call here: "+BOOK+" — and the 7-day pilot is free, so you can try me before paying anything."],
+    [/dentist|dental/i,"Yes — dentists are one of the two types of businesses I was built for (home services is the other). I answer questions, give prices and hours, and book appointments into the calendar you already use."],
+    [/plumb|hvac|clean|lawn|landscap|pressure|pest|electric|home service|roof|remodel|handyman|plomer/i,"Yes — home services is one of the two types of businesses I was built for (dentists are the other). I answer questions, give prices and hours, and book appointments into the calendar you already use."],
+    [/solo|one man|one person|one-person|just me|small business/i,"Yes — I work for one-person operations too. If your business number is your cell, that works: port it (about 1–2 weeks) or take a new number so there's no wait."],
+    [/businesses|industries|types of|who do you work with|what kind/i,"Two kinds: home services companies (plumbing, HVAC, cleaning, lawn care, roofing, pressure washing and the like) and dental offices."],
+    [/dashboard|\bapp\b|log ?in|portal/i,"There's no dashboard and no app — EVA doesn't have those. Everything runs through your number and your calendar."],
+    [/contract|minimum term|commitment|locked in/i,"The 7-day pilot has zero commitment. For the monthly plan's terms I don't want to guess — that's exactly what the setup call covers: "+BOOK],
+    [/reminder/i,"Yep — I send booking confirmations and reminders by text, so appointments don't get forgotten."],
+    [/testimonial|reviews about|your reviews|any reviews|reviews from/i,"I don't have a reviews page — I'd rather you judge me live: try to stump me right here, or run the free 7-day pilot and watch me work."],
+    [/review/i,"No — I don't manage reviews. I stick to what I do: answering calls and texts, giving prices and hours, and booking appointments."],
+    [/privacy|share my|sell my|my (info|data|number)/i,"Your info won't be shared. If I ever ask for a detail like your name or number, it's only so the business can follow up — your information is never sold."],
+    [/contact|email|reach/i,"Public contact is "+MAIL+" and evaanswers.com."],
+    [/hours|24\/?7|available|after hours|weekend|at night|at \d|middle of the night/i,"I answer calls and texts 24/7 — nights, weekends, whenever a customer reaches out."],
+    [/fast|quick|instant|respond|reply/i,"Instantly. The second a call or text comes in, I answer — no hold music, no 'we'll get back to you.'"],
+    [/located|where are you|where is eva|austin|texas/i,"Austin, TX — and since I run on your existing number and your calendar, I can answer for your business wherever you are."],
+    [/text|voice|phone/i,"Texting-first. Live, I host the texting on your existing number while your voice calls stay with your current carrier. The pilot covers calls, so you can hear how I sound too."],
+    [/why|better|different|choose|miss|already|nevermiss|other compan/i,"Because every missed call or text is a customer who just calls the next business on Google. I answer instantly, 24/7, on your existing number — and I never guess. Try me free for 7 days: "+BOOK],
+    [/qu[eé] es eva|qu[eé] haces|como funciona|cómo funciona/i,"Soy una recepcionista con IA para negocios locales. Respondo llamadas y mensajes las 24 horas, doy precios y horarios, y agendo citas en el calendario que ya usas — en tu número de siempre."],
+    [/agendar|reservar/i,"Puedes agendar una llamada de configuración de 15 minutos aquí: "+BOOK+" — y el piloto de 7 días es gratis."],
+    [/how (does|do) (it|you) work|what (do you|does eva|is eva)|who are you|what can you do|included|what do i get|services|receptionist|answering service/i,"I'm an AI receptionist for local businesses. I answer calls and texts 24/7, answer questions, give prices and hours, and book appointments into the calendar you already use — on your existing number."],
+    [/demo/i,"There are live demos right on this page — head to the demos section and text EVA like you're a customer. Try to stump her."],
+    [/stump|test you|trick/i,"That's the spirit — try me. Ask me anything about EVA: prices, the free pilot, how your number works. One warning: I never guess, so if I don't know it, I'll tell you straight."],
+    [/^(ok|okay|yes|yeah|yep|sure)[.!]?$/i,"Love it. The fastest way to start is the free 7-day pilot — grab a 15-minute setup call here: "+BOOK],
+    [/thank|thanks|awesome|cool|great/i,"Anytime. If you want to see me work for your business, the 7-day pilot is free: "+BOOK],
+    [/^(hi|hey|hello|yo)\b/i,"Hi! I'm EVA, an AI receptionist for local businesses. Ask me about pricing, the free 7-day pilot, or how I work with your existing number."]
+  ];
+  function answer(q){for(const r of RULES){if(r[0].test(q))return r[1];}return FALLBACKS[fbN++%FALLBACKS.length];}
+  const $=id=>document.getElementById(id);
+  const openBtn=$('ec-open'), panel=$('ec-panel'), log=$('ec-log'), chips=$('ec-chips'), form=$('ec-form'), input=$('ec-in'), sendBtn=form.querySelector('button');
+  let st={msgs:[],done:false}, busy=false;
+  try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.msgs))st=saved;}catch(e){}
+  const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  const users=()=>st.msgs.filter(m=>m.role==='user').length;
+  function bubble(role,text){
+    const d=document.createElement('div');d.className='ec-m '+(role==='user'?'you':'eva');
+    if(role==='user'){d.textContent=text;}
+    else{
+      // Only the booking link and EVA's email become links. Nothing else from a reply is ever made clickable.
+      text.split(/(https:\/\/calendar\.app\.google\/2x9gBtT7jL5hNLJM6|evaresponds@gmail\.com)/).forEach(part=>{
+        if(part===BOOK||part===MAIL){const a=document.createElement('a');a.textContent=part===BOOK?'Book a setup call':MAIL;a.href=part===BOOK?BOOK:'mailto:'+MAIL;if(part===BOOK){a.target='_blank';a.rel='noopener';}d.appendChild(a);}
+        else if(part)d.appendChild(document.createTextNode(part));
+      });
+    }
+    log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+  }
+  function render(){
+    log.textContent='';bubble('assistant',GREET);st.msgs.forEach(m=>bubble(m.role,m.content));
+    if(st.done&&st.msgs[st.msgs.length-1]?.content!==WRAP)bubble('assistant',WRAP);
+    chips.hidden=users()>0||st.done;input.disabled=sendBtn.disabled=st.done||busy;
+    if(st.done)input.placeholder='Book a setup call to keep talking';
+  }
+  function send(text){
+    text=(text||'').trim().slice(0,800);
+    if(!text||busy||st.done)return;
+    if(users()>=CAP){st.done=true;save();render();return;}
+    st.msgs.push({role:'user',content:text});save();busy=true;render();
+    const typing=bubble('assistant','');typing.innerHTML='<span class="ec-dots" aria-label="EVA is typing"><i></i><i></i><i></i></span>';
+    setTimeout(()=>{
+      st.msgs.push({role:'assistant',content:answer(text)});
+      busy=false;save();render();input.focus();
+    },650);
+  }
+  function setOpen(on){
+    panel.hidden=!on;openBtn.setAttribute('aria-expanded',on?'true':'false');
+    if(on){render();input.focus();}else openBtn.focus();
+  }
+  openBtn.addEventListener('click',()=>setOpen(true));
+  $('ec-close').addEventListener('click',()=>setOpen(false));
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+  form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';send(v);});
+  chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+})();
+</script>
+</body>
+</html>
