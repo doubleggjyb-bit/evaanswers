@@ -606,7 +606,7 @@ const PUSH=/just (tell|give|send) me|ballpark|rough (price|number|idea)|how much
 const pushAck=s=>[L(s,"Totally fair, nobody wants 20 questions. I just won't throw out a number that could be wrong.","Te entiendo, nadie quiere tantas preguntas. Solo que no voy a darte un número que podría estar mal."),
   L(s,"The fastest way to a real price is a free on-site quote: no cost, no commitment, and you get an exact number.","Lo más rápido para un precio real es una cotización gratis en persona: sin costo, sin compromiso, y te damos un número exacto.")];
 const H=HOME.nodes;
-H.start={say:["Quick heads-up: this chat is recorded, and the owner can review the full conversation.","Hi! This is Lone Star Home Services. I can quote and book you right here, any time. What do you need cleaned? We do house washes, driveways and concrete."],
+H.start={say:["Hi! This is Lone Star Home Services. I can quote and book you right here, any time. What do you need cleaned? We do house washes, driveways and concrete."],
  re:s=>L(s,"Is it a house wash or a driveway/concrete job?","¿Es lavado de casa o de entrada/concreto?"),hint:s=>L(s,'Try "need my driveway cleaned"','Prueba "quiero lavar mi casa"'),
  parse:(v,s,lc)=>{const sv=svcOf(lc);if(sv)return{set:{service:sv},go:sv==='House wash'?'hsize':'dsize'};
   if(/(how much|price|cost|quote|cu[aá]nto|precio|cotiza)/.test(lc))return{say:[L(s,"It depends on the size of the job. Is it a house wash or a driveway/concrete job?","Depende del tamaño del trabajo. ¿Es lavado de casa o de entrada/concreto?")]};return null}};
@@ -694,7 +694,7 @@ const NEWP=/(\bnew\b|first time|never been|haven'?t been|not a patient|nuev[oa]|
 const needWord=lc=>{const w=WHITE.test(lc),c=/(clean|limpieza|limpiar)/.test(lc),k=/(check|exam|revisi[oó]n|chequeo|examen)/.test(lc);
   return w?(c?'Cleaning and whitening consult':'Whitening consult'):c&&k?'Cleaning and checkup':c?'Cleaning':k?'Checkup':null};
 const D=DENT.nodes;
-D.start={say:["Quick heads-up: this chat is recorded, and the front desk can review the full conversation.","Hi! Thanks for reaching out to Sample Dental. Are you a new or existing patient?"],re:askPatient,hint:s=>L(s,'Try "new" or "my tooth got knocked out"','Prueba "soy nuevo" o "me duele una muela"'),
+D.start={say:["Hi! Thanks for reaching out to Sample Dental. Are you a new or existing patient?"],re:askPatient,hint:s=>L(s,'Try "new" or "my tooth got knocked out"','Prueba "soy nuevo" o "me duele una muela"'),
  parse:(v,s,lc)=>{const o={};if(EMERG.test(lc)&&!s.urgent){o.need=needOf(lc);o.urgent=true}else if(!s.need){const n=needWord(lc);if(n)o.need=n}
   const p=NEWP.test(lc)?'New':OLDP.test(lc)?'Existing':null;const has={...s,...o};
   if(p){o.patient=p;return{set:o,go:st=>st.urgent?'urgent':st.need?'ins':'need'}}
