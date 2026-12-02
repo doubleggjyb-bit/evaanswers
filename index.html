@@ -103,6 +103,20 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 @keyframes flash{from{background:#ff6f5955}}
 .lc-row.urgent b{color:#c2321c}
 .lc-foot{font-size:13px;color:#3c5a50;margin-top:6px}
+.lc-view{margin-top:10px;background:#0f2a22;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px;align-self:flex-start}
+.lc-view:hover{background:#00463c}
+.chat-modal{position:fixed;inset:0;background:rgba(4,21,15,.82);display:flex;align-items:center;justify-content:center;z-index:200;padding:18px}
+.chat-modal[hidden]{display:none}
+.cm-box{background:#0f2a22;color:#eaf5ef;border-radius:18px;max-width:520px;width:100%;max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+.cm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.13)}
+.cm-close{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.cm-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.cm-row{display:flex;flex-direction:column;gap:2px;max-width:88%}
+.cm-row.me{align-self:flex-end;text-align:right}
+.cm-who{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#9fc4b4}
+.cm-txt{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}
+.cm-row.me .cm-txt{background:#0e7a5f;color:#fff}
+.cm-empty{color:#9fc4b4;font-size:14px}
 /* sections */
 .tagline{font-size:15px;letter-spacing:.04em;color:#d4e8cf;margin-bottom:10px}.tagline b{color:var(--lime);font-weight:700}
 .about p{font-size:17px;max-width:62ch;margin-top:14px;color:var(--mute)}
@@ -291,6 +305,11 @@ footer .legal{margin-left:12px}
   <p class="why">If she doesn't know a price or a detail, she doesn't make one up. She asks for what she needs, like a zip, a photo or a few details, or she books a free on-site quote.</p>
 </div></section>
 
+<section class="band about" id="about"><div class="wrap">
+  <h2>About</h2>
+  <p>I'm Jagger, a student entrepreneur in Austin. I've been running a power washing business for two years, and I noticed how many customers we were losing without even knowing it. While we were out on a job or after hours, calls and texts went unanswered, and those customers moved on to someone else. That's when I created my agent, EVA. It answers every call and text instantly, 24/7, handles customers' questions, gives a fair price range, and schedules the appointment on your calendar based on your availability. It's helped me so much, I haven't missed a job since. Now I want to help other local businesses stop losing customers too.</p>
+</div></section>
+
 <section class="band pitch"><div class="wrap">
   <h2>You're not buying a bot. You're buying the jobs you've been missing.</h2>
   <p>Every unanswered call is a customer who texts the next business on the list. EVA catches them while you're asleep, driving or up a ladder, and hands you a booked job instead of a voicemail.</p>
@@ -380,10 +399,6 @@ footer .legal{margin-left:12px}
   <details><summary>How do I reach you?</summary><p>Public contact is <a href="mailto:evaresponds@gmail.com">evaresponds@gmail.com</a> and <a href="https://evaanswers.com/">evaanswers.com</a>.</p></details>
 </div></section>
 
-<section class="band about" id="about"><div class="wrap">
-  <h2>About</h2>
-  <p>I'm Jagger, a student entrepreneur in Austin. I've been running a power washing business for two years, and I noticed how many customers we were losing without even knowing it. While we were out on a job or after hours, calls and texts went unanswered, and those customers moved on to someone else. That's when I created my agent, EVA. It answers every call and text instantly, 24/7, handles customers' questions, gives a fair price range, and schedules the appointment on your calendar based on your availability. It's helped me so much, I haven't missed a job since. Now I want to help other local businesses stop losing customers too.</p>
-</div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
   <h2>Want one for your business?</h2>
@@ -436,8 +451,13 @@ const getSize=v=>{const t=v.toLowerCase().replace(/,/g,'');
   const st=t.match(/(\d|one|two|three|uno|una|dos|tres)[\s-]*(stor(?:y|ies)|floors?|levels?|pisos?|plantas?|niveles?)/),
         bd=t.match(/(\d|two|three|four|five|uno|dos|tres|cuatro|cinco)[\s-]*(bed|br\b|rec[aá]maras?|cuartos?|habitaciones?|dormitorios?)/);
   if(st||bd){const p=[];if(st){const n=NUM[st[1]]||st[1];p.push(`${n} ${n==1?'story':'stories'}`)}if(bd)p.push(`${NUM[bd[1]]||bd[1]} bedrooms`);return p.join(', ')}
+  const cm=t.match(/\b(one|two|three|four|1|2|3|4)[\s-]*(cars?|carros?|coches?)\b/);
+  if(cm){const n=NUM[cm[1]]||+cm[1];return `About ${n*200} sq ft (fits ${n} car${n>1?'s':''})`}
+  if(/\b(as (long|big|wide) as|the length of|the size of|car[\s-]?length)\b[^.]*\b(cars?|trucks?|carros?|coches?)\b/.test(t))return 'About 200 sq ft (about one car long)';
   const m=t.match(/(\d+(?:\.\d+)?)\s*(k\b)?/);if(!m)return null;let n=parseFloat(m[1])*(m[2]?1000:1);
   if(n<100||n>20000||/^\s*\d{5}\s*$/.test(t))return null;return `About ${Math.round(n).toLocaleString('en-US')} sq ft`};
+const descSize=v=>{const m=v.toLowerCase().match(/\b(big|huge|large|enormous|small|tiny|medium|average|standard|regular|normal|grande|enorme|peque[ñn]o)\b/);return m?`Described as ${m[1]}`:null};
+const CARMEASURE=/\b(as (long|big|wide) as|fits?|holds?|the length of|the size of|car[\s-]?length)\b[^.]*\b(cars?|trucks?|carros?|coches?)\b|\b(one|two|three|four|1|2|3|4)[\s-]*(cars?|carros?|coches?)\b/;
 /* time slots: stored in English for the owner, shown in the customer's language */
 const DAYS={Mon:'lunes',Tue:'martes',Wed:'miércoles',Thu:'jueves'};
 const slotEs=o=>{const [d,...r]=o.split(' ');const t=r.join(' ');return d==='Today'?`hoy a las ${t}`:`el ${DAYS[d]} a las ${t}`};
@@ -552,7 +572,7 @@ const HOME={brand:'Lone Star Home Services',init:'LS',sub:'Pressure washing · s
 const NOT=[[/\broof|techo/,'roofs','techos'],[/gutter|canalet/,'gutters','canaletas'],[/window|ventana/,'windows','ventanas'],[/fence|\bcerca\b|barda/,'fences','cercas'],
   [/\bdeck/,'decks','terrazas de madera'],[/\bpool|alberca|piscina/,'pools','albercas'],[/solar/,'solar panels','paneles solares'],[/\b(car|cars|truck|boat|carro|coche|troca)\b/,'vehicles','vehículos'],
   [/interior|inside|carpet|alfombra|adentro/,'indoor cleaning','limpieza de interiores']];
-HOME.side=(lc,s)=>{const no=NOT.filter(n=>n[0].test(lc));
+HOME.side=(lc,s)=>{const no=NOT.filter(n=>n[0].test(lc)&&!(n[1]==='vehicles'&&CARMEASURE.test(lc)));
   if(no.length)return[L(s,`We don't do ${list(s,no.map(n=>n[1]))} right now, so I won't quote you on that. What we do offer is house washes, driveways and concrete.`,`Por ahora no hacemos ${list(s,no.map(n=>n[2]))}, así que no te voy a dar precio de eso. Lo que sí hacemos es lavado de casas, entradas y concreto.`)];
   if(HOURS.test(lc))return[L(s,"I answer texts 24/7, and I can book you into any open time on our calendar.","Contesto mensajes 24/7, y te puedo agendar en cualquier horario libre de nuestro calendario.")];
   if(AREA.test(lc))return[L(s,"We're based in Austin, TX.","Estamos en Austin, TX.")];
@@ -586,17 +606,17 @@ const PUSH=/just (tell|give|send) me|ballpark|rough (price|number|idea)|how much
 const pushAck=s=>[L(s,"Totally fair, nobody wants 20 questions. I just won't throw out a number that could be wrong.","Te entiendo, nadie quiere tantas preguntas. Solo que no voy a darte un número que podría estar mal."),
   L(s,"The fastest way to a real price is a free on-site quote: no cost, no commitment, and you get an exact number.","Lo más rápido para un precio real es una cotización gratis en persona: sin costo, sin compromiso, y te damos un número exacto.")];
 const H=HOME.nodes;
-H.start={say:["Hi! This is Lone Star Home Services. I can quote and book you right here, any time. What do you need cleaned? We do house washes, driveways and concrete."],
+H.start={say:["Quick heads-up: this chat is recorded, and the owner can review the full conversation.","Hi! This is Lone Star Home Services. I can quote and book you right here, any time. What do you need cleaned? We do house washes, driveways and concrete."],
  re:s=>L(s,"Is it a house wash or a driveway/concrete job?","¿Es lavado de casa o de entrada/concreto?"),hint:s=>L(s,'Try "need my driveway cleaned"','Prueba "quiero lavar mi casa"'),
  parse:(v,s,lc)=>{const sv=svcOf(lc);if(sv)return{set:{service:sv},go:sv==='House wash'?'hsize':'dsize'};
   if(/(how much|price|cost|quote|cu[aá]nto|precio|cotiza)/.test(lc))return{say:[L(s,"It depends on the size of the job. Is it a house wash or a driveway/concrete job?","Depende del tamaño del trabajo. ¿Es lavado de casa o de entrada/concreto?")]};return null}};
-const sizeParse=(v,s,lc)=>{const z=getSize(v);if(z)return{set:{size:z,details:z},go:'zip'};if(PUSH.test(lc))return{set:{pushed:true},say:pushAck(s),go:'onsite'};if(IDK.test(lc))return{go:'unk'};return null};
+const sizeParse=(v,s,lc)=>{const z=getSize(v)||descSize(v);if(z)return{set:{size:z,details:z},go:'zip'};if(PUSH.test(lc))return{set:{pushed:true},say:pushAck(s),go:'onsite'};if(IDK.test(lc))return{go:'unk'};return null};
 H.hsize={skip:s=>s.size?'zip':null,say:s=>[L(s,"Nice. About how big is the house? Square footage works, or stories and bedrooms.","¡Va! ¿Más o menos de qué tamaño es la casa? Sirven los pies cuadrados, o cuántos pisos y recámaras.")],
  re:s=>L(s,"About how many square feet is the house? A guess is fine, or just say idk.","¿Cuántos pies cuadrados tiene la casa, más o menos? Un cálculo está bien, o dime \"no sé\"."),
  hint:s=>L(s,'Try "about 2,000 sq ft" or "idk"','Prueba "2 pisos, 3 recámaras" o "no sé"'),parse:sizeParse};
 H.dsize={skip:s=>s.size?'zip':null,say:s=>[L(s,"Got it. About how big is the driveway? A rough square footage works.","Entendido. ¿Más o menos de qué tamaño es la entrada? Unos pies cuadrados aproximados sirven.")],
  re:s=>L(s,"About how many square feet is the driveway? A guess is fine, or just say idk.","¿Cuántos pies cuadrados tiene la entrada, más o menos? Un cálculo está bien, o dime \"no sé\"."),
- hint:s=>L(s,'Try "1500 sq ft" or "idk"','Prueba "1500 pies" o "no sé"'),parse:sizeParse};
+ hint:s=>L(s,'Try "1500 sq ft", "fits 2 cars" or "idk"','Prueba "1500 pies", "caben 2 carros" o "no sé"'),parse:sizeParse};
 H.zip={skip:s=>s.loc?'quote':null,say:s=>[L(s,"Thanks. What's the address or zip code?","Gracias. ¿Cuál es la dirección o el código postal?")],re:s=>L(s,"What's the zip code or address for the job?","¿Cuál es el código postal o la dirección del trabajo?"),hint:s=>L(s,'Try "78704"','Prueba "78704"'),
  parse:(v,s,lc)=>{const l=getLoc(v);if(l)return{set:{loc:l,details:[s.size,l].filter(Boolean).join(', ')},go:'quote'};if(PUSH.test(lc))return{go:'quote'};
   if(IDK.test(lc))return{say:[L(s,"No problem, the zip code is enough.","No hay problema, con el código postal basta.")]};return null}};
@@ -611,7 +631,7 @@ H.unk={skip:s=>s.loc?'onsite':null,say:s=>[L(s,"No problem, I won't guess a pric
   :L(s,"Can you send the address or zip, or a photo of the area?","¿Me puedes mandar la dirección o el código postal, o una foto del área?")],
  re:s=>L(s,"You can send a zip, a photo, or just say you're still not sure.","Puedes mandar un código postal, una foto, o decirme que todavía no sabes."),
  hint:s=>s.service==='House wash'?L(s,'Try "2 stories, 3 bedrooms" or "still not sure"','Prueba "2 pisos, 3 recámaras" o "todavía no sé"'):L(s,'Try "78745" or "still not sure"','Prueba "78745" o "todavía no sé"'),
- parse:(v,s,lc)=>{if(s.service==='House wash'){const z=getSize(v);if(z)return{set:{size:z,details:z},go:'zip'}}
+ parse:(v,s,lc)=>{if(s.service==='House wash'){const z=getSize(v)||descSize(v);if(z)return{set:{size:z,details:z},go:'zip'}}
   if(PUSH.test(lc))return{set:{pushed:true},say:pushAck(s),go:'onsite'};
   if(/(photo|pic|picture|image|foto)/.test(lc))return{say:[L(s,"Perfect. You can send it right after we book, and the owner will use it for your exact price.","Perfecto. La puedes mandar justo después de agendar, y el dueño la usará para darte el precio exacto.")],go:'onsite'};
   const l=getLoc(v);if(l)return{set:{loc:l},say:[L(s,"Thanks. I won't guess from an address alone, so let's get someone out to measure.","Gracias. No voy a adivinar solo con la dirección, así que mandemos a alguien a medir.")],go:'onsite'};
@@ -674,7 +694,7 @@ const NEWP=/(\bnew\b|first time|never been|haven'?t been|not a patient|nuev[oa]|
 const needWord=lc=>{const w=WHITE.test(lc),c=/(clean|limpieza|limpiar)/.test(lc),k=/(check|exam|revisi[oó]n|chequeo|examen)/.test(lc);
   return w?(c?'Cleaning and whitening consult':'Whitening consult'):c&&k?'Cleaning and checkup':c?'Cleaning':k?'Checkup':null};
 const D=DENT.nodes;
-D.start={say:["Hi! Thanks for reaching out to Sample Dental. Are you a new or existing patient?"],re:askPatient,hint:s=>L(s,'Try "new" or "my tooth got knocked out"','Prueba "soy nuevo" o "me duele una muela"'),
+D.start={say:["Quick heads-up: this chat is recorded, and the front desk can review the full conversation.","Hi! Thanks for reaching out to Sample Dental. Are you a new or existing patient?"],re:askPatient,hint:s=>L(s,'Try "new" or "my tooth got knocked out"','Prueba "soy nuevo" o "me duele una muela"'),
  parse:(v,s,lc)=>{const o={};if(EMERG.test(lc)&&!s.urgent){o.need=needOf(lc);o.urgent=true}else if(!s.need){const n=needWord(lc);if(n)o.need=n}
   const p=NEWP.test(lc)?'New':OLDP.test(lc)?'Existing':null;const has={...s,...o};
   if(p){o.patient=p;return{set:o,go:st=>st.urgent?'urgent':st.need?'ins':'need'}}
@@ -731,6 +751,15 @@ function mount(root,cfg){
   const rows={};
   for(const [k,l,opt] of cfg.fields){const r=el('div','lc-row'),v=el('b','empty','–');r.append(el('span',null,l),v);if(opt)r.hidden=true;card.append(r);rows[k]={r,v,opt}}
   const foot=el('p','lc-foot','Fills in live as EVA talks.');card.append(foot);
+  const viewBtn=el('button','lc-view','View the full chat');viewBtn.type='button';card.append(viewBtn);
+  const modal=el('div','chat-modal'),mBox=el('div','cm-box'),mHead=el('div','cm-head'),mBody=el('div','cm-body'),mClose=el('button','cm-close','Close');
+  mClose.type='button';mHead.append(el('b',null,'Full chat — '+cfg.brand),mClose);mBox.append(mHead,mBody);modal.append(mBox);modal.hidden=true;root.append(modal);
+  viewBtn.onclick=()=>{mBody.replaceChildren();const ms=[...log.querySelectorAll('.msg')];
+    if(!ms.length)mBody.append(el('p','cm-empty','No messages yet — the full chat will show here.'));
+    ms.forEach(m=>{const me=m.classList.contains('me'),r=el('div','cm-row'+(me?' me':''));r.append(el('span','cm-who',me?'Customer':cfg.brand),el('div','cm-txt',m.textContent));mBody.append(r)});
+    modal.hidden=false};
+  mClose.onclick=()=>{modal.hidden=true};
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
   root.append(phone,card);
   let st={},cur=null,curId='',busy=false,ended=false,misses=0,timers=[];
   const val=x=>typeof x==='function'?x(st):x;
